@@ -7,6 +7,7 @@ import {
 	fallbackTagRe,
 	githubRelease,
 	mockDownloadAssets,
+	packageCount,
 } from "./release-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -24,7 +25,7 @@ test("downloads hydrate in development and survive a concurrent production build
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.goto("/download/");
 	await expect(page.getByLabel("Platform", { exact: true })).toBeEnabled();
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await page.getByLabel("Platform", { exact: true }).selectOption("Linux");
 	await page.getByLabel("Architecture", { exact: true }).selectOption("ARM64");
 	await page.getByLabel("Package format", { exact: true }).selectOption("DEB");
@@ -42,7 +43,7 @@ test("downloads hydrate in development and survive a concurrent production build
 	await promisify(execFile)("pnpm", ["build"], { timeout: 30_000 });
 	await page.reload();
 	await expect(page.getByLabel("Platform", { exact: true })).toBeEnabled();
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await menu.locator("summary").click();
 	await expect(menu).toHaveAttribute("open", "");
 	await page.keyboard.press("Escape");

@@ -31,6 +31,13 @@ if (!response.ok)
 const snapshot = normalizeRelease(
 	await response.json(),
 	new Date().toISOString(),
+	false,
+	latest
+		? (name) =>
+				console.log(
+					`::warning::Unmapped versioned asset ${name} is left off the download page; add a reviewed mapping in normalize-release.ts.`,
+				)
+		: undefined,
 );
 const json = `${JSON.stringify(snapshot, null, "\t")}\n`;
 

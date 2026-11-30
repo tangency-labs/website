@@ -10,6 +10,7 @@ import {
 	fallbackVersionRe,
 	githubRelease,
 	mockDownloadAssets,
+	packageCount,
 } from "./release-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -154,7 +155,7 @@ test("download filters select correct architecture, show empty state, and reset"
 }) => {
 	await page.goto("/download/");
 	await expect(page.getByLabel("Platform", { exact: true })).toBeEnabled();
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	const initialDownload = await page
 		.locator("[data-platform-download] a")
 		.getAttribute("href");
@@ -180,7 +181,7 @@ test("download filters select correct architecture, show empty state, and reset"
 		page.getByText("No matching package.", { exact: true }),
 	).toBeVisible();
 	await page.getByRole("button", { name: "Reset filters" }).click();
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await expect(page.locator("[data-platform-download] a")).toHaveAttribute(
 		"href",
 		initialDownload ?? "",
@@ -214,7 +215,7 @@ test("macOS gets the disk image link while all artifacts stay visible", async ({
 			`releases/download/${fallbackTagRe}/solidcraft-${fallbackVersionRe}-macos-universal\\.dmg$`,
 		),
 	);
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 });
 
 test("no JavaScript preserves navigation, all packages, and selectable setup commands", async ({
@@ -226,7 +227,7 @@ test("no JavaScript preserves navigation, all packages, and selectable setup com
 	});
 	const page = await context.newPage();
 	await page.goto("/download/");
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await page.locator(".mobile-menu summary").click();
 	await page
 		.locator(".mobile-menu")
@@ -583,7 +584,7 @@ test("download page lists every platform's packages as direct links", async ({
 	page,
 }) => {
 	await page.goto("/download/");
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	for (const platform of ["Windows", "macOS", "Linux", "FreeBSD"])
 		await expect(
 			page.locator(".package-platform", { hasText: platform }).first(),
