@@ -13,6 +13,7 @@ export const packageKinds = [
 	"Snap",
 	"TAR archive",
 	"CLI ZIP",
+	"CLI TAR archive",
 ] as const;
 export interface Artifact {
 	id: number;
@@ -131,7 +132,7 @@ export function recommendArtifact<T extends DownloadChoice>(
 		(a) =>
 			a.platform === platform &&
 			a.architecture === selectedArchitecture &&
-			(kind ? a.kind === kind : a.kind !== "CLI ZIP"),
+			(kind ? a.kind === kind : !a.kind.startsWith("CLI ")),
 	);
 	const preferred = [
 		"Disk image",

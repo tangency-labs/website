@@ -8,6 +8,7 @@ const snapshot = snapshotSchema.parse(
 // Tests follow the checked-in snapshot, which the release workflow updates.
 export const fallbackTag = snapshot.tag;
 export const fallbackVersion = fallbackTag.slice(1);
+export const packageCount = snapshot.artifacts.length;
 const [major, minor, patch] = fallbackVersion.split(".").map(Number);
 export const newerVersion = `${major}.${minor}.${patch + 2}`;
 export const newerTag = `v${newerVersion}`;

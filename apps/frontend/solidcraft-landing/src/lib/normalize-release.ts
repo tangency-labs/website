@@ -40,6 +40,20 @@ export function classifyArtifact(
 			kind: "CLI ZIP",
 			cli: "yes",
 		};
+	for (const [upstream, architecture] of [
+		["x64", "x64"],
+		["arm64", "ARM64"],
+		["x86", "x86"],
+	] as const)
+		if (name === `solidcraft-cli-${version}-windows-${upstream}.zip`)
+			return { platform: "Windows", architecture, kind: "CLI ZIP", cli: "yes" };
+	for (const [platform, upstream, architecture] of [
+		["Linux", "linux-x86_64", "x64"],
+		["Linux", "linux-aarch64", "ARM64"],
+		["FreeBSD", "freebsd-x86_64", "x64"],
+	] as const)
+		if (name === `solidcraft-cli-${version}-${upstream}.tar.gz`)
+			return { platform, architecture, kind: "CLI TAR archive", cli: "yes" };
 	if (name === `SolidCraft-${version}-windows-x64.exe`)
 		return {
 			platform: "Windows",
@@ -97,6 +111,10 @@ export function normalizeRelease(
 	input: unknown,
 	observedAt: string,
 	live = false,
+	// The scheduled sync passes this so a new package role is reported without
+	// holding the whole site on an older release; the package stays off the page
+	// until it has a reviewed mapping.
+	onUnmapped?: (name: string) => void,
 ) {
 	const release = githubRelease.parse(input);
 	if (release.draft || release.prerelease)
@@ -123,12 +141,16 @@ export function normalizeRelease(
 			!asset.name.endsWith(".zsync") &&
 			!asset.name.startsWith("solidcraft-web-") &&
 			// Reviewed as not offered on the download page: Arch packages, debug
-			// symbols and the IT-admin policy templates.
-			!/\.pkg\.tar\.zst$|\.pdb\.zip$|-windows-policy-templates\.zip$/.test(
+			// symbols, the IT-admin policy templates and the Python client wheel
+			// (installed with pip, not from this page).
+			!/\.pkg\.tar\.zst$|\.pdb\.zip$|-windows-policy-templates\.zip$|-py3-none-any\.whl$/.test(
 				asset.name,
 			)
-		)
-			throw new Error(`Unmapped versioned asset: ${asset.name}`);
+		) {
+			if (!onUnmapped)
+				throw new Error(`Unmapped versioned asset: ${asset.name}`);
+			onUnmapped(asset.name);
+		}
 	}
 	const checksums = release.assets.find((a) => a.name === "SHA256SUMS.txt");
 	if (!checksums && !live)
@@ -147,6 +169,7 @@ export function normalizeRelease(
 		"Snap",
 		"TAR archive",
 		"CLI ZIP",
+		"CLI TAR archive",
 	];
 	artifacts.sort(
 		(a, b) =>

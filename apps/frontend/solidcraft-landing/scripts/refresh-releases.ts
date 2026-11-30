@@ -31,6 +31,13 @@ if (!response.ok)
 const snapshot = normalizeRelease(
 	await response.json(),
 	new Date().toISOString(),
+	false,
+	latest
+		? (name) =>
+				console.log(
+					`::warning::Unmapped versioned asset ${name} is left off the download page; add a reviewed mapping in normalize-release.ts.`,
+				)
+		: undefined,
 );
 const json = `${JSON.stringify(snapshot, null, "\t")}\n`;
 
@@ -38,12 +45,17 @@ if (latest) {
 	const current = snapshotSchema.parse(
 		JSON.parse(await readFile("src/data/releases.json", "utf8")),
 	);
-	if (current.releaseId === snapshot.releaseId) {
+	// Same release and same packages: nothing to do. A newly reviewed mapping
+	// adds packages to the same release, so it is written too.
+	if (
+		current.releaseId === snapshot.releaseId &&
+		JSON.stringify(current.artifacts) === JSON.stringify(snapshot.artifacts)
+	) {
 		console.log(`releases.json already has ${current.tag}.`);
 	} else {
 		await writeFile("src/data/releases.json", json);
 		console.log(
-			`Updated releases.json from ${current.tag} to ${snapshot.tag}: ${snapshot.artifacts.length} packages.`,
+			`Updated releases.json from ${current.tag} (${current.artifacts.length} packages) to ${snapshot.tag} (${snapshot.artifacts.length} packages).`,
 		);
 	}
 } else {

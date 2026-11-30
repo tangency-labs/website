@@ -9,6 +9,7 @@ import {
 	newerTagRe,
 	newerVersion,
 	newerVersionRe,
+	packageCount,
 } from "./release-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -35,7 +36,7 @@ test("a new GitHub release updates packages, metadata, CTA and other pages witho
 		"connect-src 'self' https://api.github.com",
 	);
 	await expect(page.locator("[data-release-tag]")).toHaveText(newerTag);
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await expect(page.locator(".package-filename").first()).toContainText(
 		newerVersion,
 	);
@@ -86,7 +87,7 @@ test("rate limits and invalid release data retain usable saved packages", async 
 	await expect(page.locator("[data-release-status]")).toContainText(
 		"GitHub could not be reached",
 	);
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await expect(page.locator("[data-release-tag]")).toHaveText(fallbackTag);
 	const bad = githubRelease(newerTag);
 	bad.assets[0].browser_download_url = "https://evil.example/installer.exe";
@@ -95,7 +96,7 @@ test("rate limits and invalid release data retain usable saved packages", async 
 	await expect(page.locator("[data-release-status]")).toContainText(
 		"GitHub could not be reached",
 	);
-	await expect(page.locator(".package")).toHaveCount(22);
+	await expect(page.locator(".package")).toHaveCount(packageCount);
 	await expect(page.locator(".package a").first()).toHaveAttribute(
 		"href",
 		new RegExp(

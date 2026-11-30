@@ -134,7 +134,7 @@ test("filters preserve all packages by default and support explicit empty result
 			architecture: "",
 			kind: "",
 		}).length,
-		22,
+		snapshot.artifacts.length,
 	);
 	const arm = filterArtifacts(snapshot.artifacts, {
 		platform: "Linux",
@@ -233,12 +233,19 @@ test("live normalization skips new package roles, allows missing checksum files,
 		browser_download_url: `https://github.com/tangency-labs/solidcraft/releases/download/${snapshot.tag}/new.pkg`,
 		digest: null,
 	};
+	const checksumAsset = {
+		id: 999998,
+		name: "SHA256SUMS.txt",
+		size: 100,
+		browser_download_url: `https://github.com/tangency-labs/solidcraft/releases/download/${snapshot.tag}/SHA256SUMS.txt`,
+		digest: null,
+	};
 	const release = normalizeRelease(
 		{ ...input, assets: [...assets, extra] },
 		snapshot.observedAt,
 		true,
 	);
-	assert.equal(release.artifacts.length, 22);
+	assert.equal(release.artifacts.length, snapshot.artifacts.length);
 	assert.equal(release.checksums, null);
 	assert.equal(release.verification, "github-api-validated");
 	assert.throws(
@@ -249,6 +256,15 @@ test("live normalization skips new package roles, allows missing checksum files,
 			),
 		/Unmapped/,
 	);
+	const unmapped: string[] = [];
+	const synced = normalizeRelease(
+		{ ...input, assets: [...assets, extra, checksumAsset] },
+		snapshot.observedAt,
+		false,
+		(name) => unmapped.push(name),
+	);
+	assert.deepEqual(unmapped, [extra.name]);
+	assert.equal(synced.artifacts.length, snapshot.artifacts.length);
 	assert.throws(
 		() => normalizeRelease(input, snapshot.observedAt),
 		/missing SHA256SUMS/,
