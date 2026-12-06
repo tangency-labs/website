@@ -1,6 +1,9 @@
 name: Release sync
 # Keeps src/data/releases.json on the latest stable SolidCraft release, so the
 # built pages (and visitors without JavaScript) show the current version.
+# It also keeps public/badges/downloads.json (the README downloads badge, a
+# shields.io endpoint) on the summed download count of every release GitHub
+# still lists; a deleted release's downloads drop out of the total.
 # A push to main redeploys the site on Cloudflare Pages.
 on:
   schedule:
@@ -40,12 +43,26 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "tag=$(node -p 'require("./src/data/releases.json").tag')" >> "$GITHUB_OUTPUT"
           fi
+      - name: Refresh the downloads badge
+        id: badge
+        # A failed count leaves the badge as it was and never holds up the release sync.
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pnpm downloads:refresh
+          if git diff --quiet -- public/badges/downloads.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "message=$(node -p 'require("./public/badges/downloads.json").message')" >> "$GITHUB_OUTPUT"
+          fi
       - if: steps.refresh.outputs.changed == 'true'
         run: pnpm exec biome ci .
         working-directory: .
       - if: steps.refresh.outputs.changed == 'true'
         run: pnpm typecheck
-      - if: steps.refresh.outputs.changed == 'true'
+      - if: steps.refresh.outputs.changed == 'true' || steps.badge.outputs.changed == 'true'
         run: pnpm test:unit
       - if: steps.refresh.outputs.changed == 'true'
         run: pnpm build
@@ -56,13 +73,19 @@ jobs:
       - if: steps.refresh.outputs.changed == 'true'
         run: pnpm test:dev
       - name: Commit and push
-        if: steps.refresh.outputs.changed == 'true'
+        if: steps.refresh.outputs.changed == 'true' || steps.badge.outputs.changed == 'true'
         env:
+          RELEASE_CHANGED: ${{ steps.refresh.outputs.changed }}
           TAG: ${{ steps.refresh.outputs.tag }}
+          BADGE: ${{ steps.badge.outputs.message }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/releases.json
-          git commit -m "Downloads: the fallback release is ${TAG#v}"
+          git add src/data/releases.json public/badges/downloads.json
+          if [ "$RELEASE_CHANGED" = "true" ]; then
+            git commit -m "Downloads: the fallback release is ${TAG#v}"
+          else
+            git commit -m "README badge: ${BADGE} downloads"
+          fi
           git pull --rebase origin main
           git push origin HEAD:main

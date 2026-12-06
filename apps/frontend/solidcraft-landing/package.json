@@ -16,7 +16,8 @@
 		"test:e2e": "playwright test",
 		"test:dev": "playwright test --config playwright.dev.config.ts",
 		"preview": "astro preview --host 127.0.0.1 --port 4347",
-		"releases:refresh": "node scripts/refresh-releases.ts"
+		"releases:refresh": "node scripts/refresh-releases.ts",
+		"downloads:refresh": "node scripts/refresh-downloads-badge.ts"
 	},
 	"dependencies": {
 		"@astrojs/react": "7.0.1",
