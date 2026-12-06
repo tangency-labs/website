@@ -18,6 +18,7 @@
 		"test:dev": "pnpm --filter @solidcraft/solidcraft-landing run test:dev",
 		"preview": "pnpm --filter @solidcraft/solidcraft-landing run preview",
 		"releases:refresh": "pnpm --filter @solidcraft/solidcraft-landing run releases:refresh",
+		"downloads:refresh": "pnpm --filter @solidcraft/solidcraft-landing run downloads:refresh",
 		"check": "biome check .",
 		"check:fix": "biome check --write .",
 		"lint": "biome lint .",
