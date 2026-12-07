@@ -6,12 +6,12 @@ export default function ReleaseCandidateDownloads() {
 	const state = useReleaseCandidate();
 
 	if (state.status === "none")
-		return <p className="small muted">No newer version right now.</p>;
+		return <p className="small muted">No early access build right now.</p>;
 	if (state.status !== "ready")
 		return (
 			<p className="small muted">
 				{state.status === "failed" ? "The list could not be loaded. " : ""}
-				Find the newest version on{" "}
+				Find early access builds on{" "}
 				<a className="text-link" href={site.releases}>
 					GitHub Releases
 				</a>

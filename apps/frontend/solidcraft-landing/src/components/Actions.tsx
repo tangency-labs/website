@@ -66,13 +66,13 @@ export default function Actions({
 							<a
 								aria-label={
 									candidateArtifact && candidate.status === "ready"
-										? `Download the newest version, ${candidate.candidate.tag}, for ${candidateArtifact.platform}`
-										: "Newest version downloads"
+										? `Download early access, ${candidate.candidate.tag}, for ${candidateArtifact.platform}`
+										: "Early access downloads"
 								}
 								className="small pre-release-download"
 								href={candidateArtifact?.url ?? site.rcDownloads}
 							>
-								Newest version
+								Early access
 							</a>
 						)}
 					</div>
@@ -84,7 +84,7 @@ export default function Actions({
 			</a>
 			{versions && (
 				<p className="small muted" style={{ flexBasis: "100%" }}>
-					Want the newest version?{" "}
+					Want early access?{" "}
 					<a className="text-link" href={site.appRc}>
 						Try it in your browser
 					</a>

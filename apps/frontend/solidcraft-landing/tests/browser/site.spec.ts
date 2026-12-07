@@ -82,8 +82,8 @@ test("interior pages reflow on mobile, and font failure preserves usable content
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	await expect(page.locator(".hero h1")).toBeVisible();
-	// Download, Other downloads, Newest version, Try in your browser, and the
-	// newest version browser link. The browser-designs move note is on /download/.
+	// Download, Other downloads, Early access, Try in your browser, and the
+	// early access browser link. The browser-designs move note is on /download/.
 	await expect(page.locator(".hero .actions a")).toHaveCount(5);
 	expect(
 		await page.evaluate(
@@ -109,7 +109,7 @@ test("hero actions stay visible and layouts reflow at representative widths", as
 		await expect(preRelease).toBeVisible();
 		expect(
 			await preRelease.evaluate((el) => el.scrollWidth <= el.clientWidth),
-			`Newest version label fits at ${width}`,
+			`Early access label fits at ${width}`,
 		).toBe(true);
 		await expect(
 			actions.getByRole("link", { name: "Try it in your browser" }),
@@ -451,7 +451,7 @@ const rcList = (tag: string) => [
 	},
 ];
 
-test("newest version button is a plain link to the newest version for this system", async ({
+test("early access button is a plain link to the early access build for this system", async ({
 	page,
 }) => {
 	const windows = systems.find((system) => system.name === "Windows x64");
@@ -477,7 +477,7 @@ test("newest version button is a plain link to the newest version for this syste
 	expect(downloads).toEqual([]);
 });
 
-test("newest version button goes to the list when the list can't load, and hides with none", async ({
+test("early access button goes to the list when the list can't load, and hides with none", async ({
 	page,
 }) => {
 	await page.route(releaseListEndpoint, (route) =>
