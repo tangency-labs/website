@@ -82,7 +82,9 @@ test("interior pages reflow on mobile, and font failure preserves usable content
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	await expect(page.locator(".hero h1")).toBeVisible();
-	await expect(page.locator(".hero .actions a")).toHaveCount(6);
+	// Download, Other downloads, and Try in your browser. Early access is only
+	// on /download/.
+	await expect(page.locator(".hero .actions a")).toHaveCount(3);
 	expect(
 		await page.evaluate(
 			() => document.documentElement.scrollWidth <= window.innerWidth,
@@ -103,15 +105,7 @@ test("hero actions stay visible and layouts reflow at representative widths", as
 		await expect(
 			actions.getByRole("link", { name: "Try in your browser" }),
 		).toHaveAttribute("href", site.app);
-		const preRelease = actions.locator(".pre-release-download");
-		await expect(preRelease).toBeVisible();
-		expect(
-			await preRelease.evaluate((el) => el.scrollWidth <= el.clientWidth),
-			`Pre-release label fits at ${width}`,
-		).toBe(true);
-		await expect(
-			actions.getByRole("link", { name: "try the release candidate" }),
-		).toHaveAttribute("href", site.appRc);
+		await expect(actions.locator(".pre-release-download")).toHaveCount(0);
 		expect(
 			await page.evaluate(
 				() => document.documentElement.scrollWidth <= window.innerWidth,
@@ -228,10 +222,9 @@ test("no JavaScript preserves navigation, all packages, and selectable setup com
 	const page = await context.newPage();
 	await page.goto("/download/");
 	await expect(page.locator(".package")).toHaveCount(packageCount);
-	await page.locator(".mobile-menu summary").click();
 	await page
-		.locator(".mobile-menu")
-		.getByRole("link", { name: "MCP", exact: true })
+		.locator(".site-footer")
+		.getByRole("link", { name: "AI assistants", exact: true })
 		.click();
 	await expect(
 		page.locator("pre").filter({ hasText: "claude mcp add solidcraft" }),
@@ -361,7 +354,7 @@ test("missing route returns an actual 404 and security headers are enforced", as
 		"object-src 'none'",
 	);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-		"This page isn’t here.",
+		"Page not found",
 	);
 	await page.getByRole("link", { name: "Back to SolidCraft" }).click();
 	await expect(page).toHaveURL("/");
@@ -450,49 +443,6 @@ const rcList = (tag: string) => [
 	},
 ];
 
-test("pre-release button is a plain link to the release candidate for this system", async ({
-	page,
-}) => {
-	const windows = systems.find((system) => system.name === "Windows x64");
-	if (!windows) throw new Error("no Windows x64 system in the list");
-	await spoof(page, windows.platform, windows.agent);
-	await page.route(releaseListEndpoint, (route) =>
-		route.fulfill({ json: rcList("v9.0.0-rc.1") }),
-	);
-	const downloads: string[] = [];
-	const assetRequests: string[] = [];
-	page.on("download", (download) => downloads.push(download.url()));
-	page.on("request", (request) => {
-		if (request.url().includes("/releases/download/"))
-			assetRequests.push(request.url());
-	});
-	await page.goto("/");
-	await expect(page.locator(".hero .pre-release-download")).toHaveAttribute(
-		"href",
-		/\/download\/v9\.0\.0-rc\.1\/solidcraft-9\.0\.0-rc\.1-windows-x64\.msi$/,
-	);
-	await page.waitForTimeout(500);
-	expect(assetRequests).toEqual([]);
-	expect(downloads).toEqual([]);
-});
-
-test("pre-release button goes to the list when the list can't load, and hides with no candidate", async ({
-	page,
-}) => {
-	await page.route(releaseListEndpoint, (route) =>
-		route.fulfill({ status: 500 }),
-	);
-	await page.goto("/");
-	await expect(page.locator(".hero .pre-release-download")).toHaveAttribute(
-		"href",
-		site.rcDownloads,
-	);
-	await page.unroute(releaseListEndpoint);
-	await page.route(releaseListEndpoint, (route) => route.fulfill({ json: [] }));
-	await page.reload();
-	await expect(page.locator(".hero .pre-release-download")).toHaveCount(0);
-});
-
 for (const system of systems) {
 	test(`home button is a plain link to the installer and clicking it stays on the page: ${system.name}`, async ({
 		page,
@@ -531,7 +481,7 @@ for (const system of systems) {
 	});
 }
 
-test("home button goes to /download/ when the system is unknown", async ({
+test("phones lead with the browser app and link desktop downloads to /download/", async ({
 	page,
 }) => {
 	await spoof(
@@ -543,8 +493,13 @@ test("home button goes to /download/ when the system is unknown", async ({
 	await page.goto("/");
 	await expect(page.locator(".hero .actions a.button.primary")).toHaveAttribute(
 		"href",
-		"/download/",
+		site.app,
 	);
+	await expect(
+		page
+			.locator(".hero .actions")
+			.getByRole("link", { name: "Download for desktop" }),
+	).toHaveAttribute("href", "/download/");
 });
 
 for (const path of ["/", "/download/"]) {
@@ -626,5 +581,5 @@ test("download page lists every platform's packages as direct links", async ({
 	await expect(page.locator("[data-homebrew]")).toContainText(
 		"brew install --cask tangency-labs/tap/solidcraft",
 	);
-	await expect(page.locator("#code-signing")).toContainText("SignPath");
+	await expect(page.locator("#code-signing")).toContainText("notarized");
 });

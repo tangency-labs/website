@@ -1,7 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useStore } from "zustand";
-import { nav } from "../data/site";
+import { nav, socialNav } from "../data/site";
 import { navigationStore } from "../stores/navigation";
 import Actions from "./Actions";
 
@@ -47,7 +47,7 @@ export default function MobileMenu({ path }: { path: string }) {
 					if ((event.target as Element).closest("a")) setMenuOpen(false);
 				}}
 			>
-				{nav.map((item) => (
+				{[...nav, ...socialNav].map((item) => (
 					<a
 						aria-current={path.startsWith(item.href) ? "page" : undefined}
 						href={item.href}

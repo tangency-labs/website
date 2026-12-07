@@ -9,7 +9,7 @@ import { guide, site } from "../data/site";
 				<img alt="" height="34" src="/brand/solidcraft.svg" width="34">
 				SolidCraft
 			</a>
-			<p>Parametric CAD for desktop<br>and browser.</p>
+			<p>Parametric CAD for<br>mechanical design.</p>
 			<span class="mono small">© Tangency Labs</span>
 			{Astro.url.pathname === "/" && (
 				<a class="ci-credit" href="https://www.blacksmith.sh/">
@@ -28,30 +28,25 @@ import { guide, site } from "../data/site";
 			<a href="/features/">Features</a>
 			<a href="/download/">Downloads</a>
 			<a href={site.app}>Browser app</a>
-			<a href={site.releases}>Releases</a>
+			<a href="/showcase/">Showcase</a>
+			<a href={site.workshop}>Workshop</a>
 		</div>
 		<div>
-			<h2>Learn & build</h2>
+			<h2>Learn</h2>
 			<a href={site.docs}>Documentation</a>
-			<a href="/mcp/">MCP & agents</a>
-			<a href="/showcase/">Showcase</a>
 			<a href={guide("getting-started")}>Getting started</a>
+			<a href="/mcp/">AI assistants</a>
+			<a href={site.discordInvite}>Discord</a>
 		</div>
 		<div>
 			<h2>Project</h2>
-			<a href={site.repo}>GitHub</a>
-			<a href="/solidcore/">SolidCore</a>
-			<a href={`${site.repo}/blob/main/CONTRIBUTING.md`}>Contribute</a>
+			<a href="/developers/">Developers & contributing</a>
 			<a href={`${site.repo}/issues`}>Issues & feedback</a>
 			<a href={`${site.docs}code-signing-policy.html`}>Code signing policy</a>
 			<a href="mailto:contact@tangencylabs.io">contact@tangencylabs.io</a>
 		</div>
 	</div>
 	<div class="container footer-bottom">
-		<p>
-			Independent open-source software. Autodesk and NVIDIA do not endorse these
-			projects.
-		</p>
 		<nav aria-label="Legal">
 			<a href="/disclaimer/">Disclaimer</a>
 			<a href="/licenses/">Licenses</a>

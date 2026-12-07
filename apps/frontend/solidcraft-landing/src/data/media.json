@@ -108,6 +108,91 @@
 			"license": "Blacksmith brand asset; trademark rights retained by Blacksmith",
 			"creator": "Blacksmith",
 			"transformation": "Combined official icon and stacked wordmark paths; normalized height and white fill; transparent background"
+		},
+		{
+			"path": "/media/workshop-car-suspension.mp4",
+			"bytes": 963959,
+			"sha256": "0b284478f9e29e4ce016da6a95bc72e3b2e681065876efc49a09e329d73a738a",
+			"source": "https://workshop.solidcraft.io/model/ahmad/car-suspension",
+			"license": "CC0-1.0",
+			"creator": "Ahmad (@ahmad)",
+			"transformation": "front_suspension_animation.gif (sha256 31a8f691…) converted to H.264 MP4 with ffmpeg, no audio"
+		},
+		{
+			"path": "/media/workshop-car-suspension.jpg",
+			"bytes": 49106,
+			"sha256": "cb81d2ea8be6f94d113fd833b8b86388dd1c16b1129639aeed6329ca4177abde",
+			"source": "https://workshop.solidcraft.io/model/ahmad/car-suspension",
+			"license": "CC0-1.0",
+			"creator": "Ahmad (@ahmad)",
+			"transformation": "frame at 2 s of front_suspension_animation.gif, saved as JPEG"
+		},
+		{
+			"path": "/media/workshop-radial-engine.mp4",
+			"bytes": 205841,
+			"sha256": "5d5104f2a4ec1d49148720f507e2d5f95e97fd22354bc3c2dbb80ce375805a21",
+			"source": "https://workshop.solidcraft.io/model/ahmad/radial-engine",
+			"license": "CC0-1.0",
+			"creator": "Ahmad (@ahmad)",
+			"transformation": "R3170_custom_view_animation.gif (sha256 3745c67f…) converted to H.264 MP4 with ffmpeg, no audio"
+		},
+		{
+			"path": "/media/workshop-radial-engine.jpg",
+			"bytes": 264744,
+			"sha256": "102364bea7e58967466d334d1773e7d64c79f13e9db2c163738fd8a627c69528",
+			"source": "https://workshop.solidcraft.io/model/ahmad/radial-engine",
+			"license": "CC0-1.0",
+			"creator": "Ahmad (@ahmad)",
+			"transformation": "R3170_custom_view_hq.png (sha256 621dcdd3…) scaled to 1600 px wide, saved as JPEG"
+		},
+		{
+			"path": "/media/workshop-f1-engine.jpg",
+			"bytes": 75900,
+			"sha256": "cad556290d27b45874a479912f81a45a2c45adfc950b320a675969bacb75c2be",
+			"source": "https://workshop.solidcraft.io/model/madhav-sonkusare/saturn-v-f-1-engine-exterior-cad-assembly",
+			"license": "CC-BY-4.0",
+			"creator": "Madhav Sonkusare (@madhav-sonkusare)",
+			"transformation": "F1_01_Hero.png (sha256 a60ede36…) scaled to 900 px high and padded with black to 1600x900, saved as JPEG"
+		},
+		{
+			"path": "/icons/app/sketch.svg",
+			"bytes": 589,
+			"sha256": "2ab9badd8aa633e4231b82e4dca45a8629ccd23ddbc9cf37c261728ad4260e27",
+			"sourceRevision": "0faae0132ba506dfa99f5e7f0f350d11e1fd82a5",
+			"source": "tangency-labs/solidcraft/crates/look/icons/design/svg/model/sketch.svg",
+			"license": "SolidCraft Brand Licence (LICENSE-BRAND)",
+			"creator": "SolidCraft contributors",
+			"transformation": "title removed; fills removed except point markers; all strokes and markers recoloured to #609eec for a single-colour icon"
+		},
+		{
+			"path": "/icons/app/extrude.svg",
+			"bytes": 682,
+			"sha256": "71adb36477d3fe74e95755b613e993a7049a7dd953280fef422c9e18cc33ab34",
+			"sourceRevision": "0faae0132ba506dfa99f5e7f0f350d11e1fd82a5",
+			"source": "tangency-labs/solidcraft/crates/look/icons/design/svg/model/extrude.svg",
+			"license": "SolidCraft Brand Licence (LICENSE-BRAND)",
+			"creator": "SolidCraft contributors",
+			"transformation": "title removed; fills removed except point markers; all strokes and markers recoloured to #609eec for a single-colour icon"
+		},
+		{
+			"path": "/icons/app/joint.svg",
+			"bytes": 1265,
+			"sha256": "5d989bc3af245c1195c3f16956ee13ba1a6f21351c640f476be5ac3555b9ff20",
+			"sourceRevision": "0faae0132ba506dfa99f5e7f0f350d11e1fd82a5",
+			"source": "tangency-labs/solidcraft/crates/look/icons/design/svg/model/joint.svg",
+			"license": "SolidCraft Brand Licence (LICENSE-BRAND)",
+			"creator": "SolidCraft contributors",
+			"transformation": "title removed; fills removed except point markers; all strokes and markers recoloured to #609eec for a single-colour icon"
+		},
+		{
+			"path": "/icons/app/drawing.svg",
+			"bytes": 931,
+			"sha256": "d6b0cc68713126eca0233fde3d6c42795aee5a785e0548805a9473eb86b6d935",
+			"sourceRevision": "0faae0132ba506dfa99f5e7f0f350d11e1fd82a5",
+			"source": "tangency-labs/solidcraft/crates/look/icons/design/svg/workspace/ws_drawing.svg",
+			"license": "SolidCraft Brand Licence (LICENSE-BRAND)",
+			"creator": "SolidCraft contributors",
+			"transformation": "title removed; fills removed except point markers; all strokes and markers recoloured to #609eec for a single-colour icon"
 		}
 	]
 }

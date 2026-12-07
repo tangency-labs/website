@@ -1,9 +1,10 @@
 ---
 interface Props {
+	caption?: boolean;
 	model: "enclosure" | "rover";
 	variant?: "workflow" | "parameter-change";
 }
-const { model, variant = "workflow" } = Astro.props;
+const { caption = true, model, variant = "workflow" } = Astro.props;
 const enclosure = model === "enclosure";
 const parameterChange = enclosure && variant === "parameter-change";
 const captionId = `${parameterChange ? "parameter-change" : model}-caption`;
@@ -12,7 +13,7 @@ const source = `/media/${parameterChange ? "enclosure-parameter" : model}.mp4`;
 
 <figure class="product-media">
 	<video
-		aria-describedby={captionId}
+		aria-describedby={caption ? captionId : undefined}
 		aria-label={parameterChange
 			? "Watch the enclosure height change from 24 to 32 mm"
 			: enclosure
@@ -32,9 +33,11 @@ const source = `/media/${parameterChange ? "enclosure-parameter" : model}.mp4`;
 		<source src={source} type="video/mp4">
 		<a href={source}>Download the demonstration video</a>
 	</video>
-	<figcaption id={captionId}>
-		<a href={enclosure ? "/showcase/pi-enclosure/" : "/showcase/selene/"}>
-			How it was built<span aria-hidden="true"> →</span>
-		</a>
-	</figcaption>
+	{caption && (
+		<figcaption id={captionId}>
+			<a href={enclosure ? "/showcase/pi-enclosure/" : "/showcase/selene/"}>
+				How it was built<span aria-hidden="true"> →</span>
+			</a>
+		</figcaption>
+	)}
 </figure>

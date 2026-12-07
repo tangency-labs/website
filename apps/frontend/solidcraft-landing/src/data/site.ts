@@ -8,6 +8,7 @@ export const site = {
 	discord: "/discord",
 	discordInvite: "https://discord.gg/FtU4NQNVDH",
 	docs: "https://docs.solidcraft.io/",
+	workshop: "https://workshop.solidcraft.io/",
 	repo: "https://github.com/tangency-labs/solidcraft",
 	kernel: "https://github.com/tangency-labs/solidcore",
 	progress: "https://tangency-labs.github.io/solidcore/",
@@ -18,12 +19,15 @@ export const site = {
 export const guide = (chapter: string) => `${site.docs}guide/${chapter}.html`;
 export const nav = [
 	{ label: "Features", href: "/features/" },
-	{ label: "MCP", href: "/mcp/" },
-	{ label: "SolidCore", href: "/solidcore/" },
+	{ label: "Showcase", href: "/showcase/" },
+	{ label: "Workshop", href: site.workshop },
 	{ label: "Docs", href: site.docs },
-	{ label: "GitHub", href: site.repo },
-	{ label: "Discord", href: site.discordInvite },
 ];
+// Shown as icons in the desktop header and by name in the mobile menu.
+export const socialNav = [
+	{ label: "GitHub", href: site.repo, icon: "github" },
+	{ label: "Discord", href: site.discordInvite, icon: "discord" },
+] as const;
 export const routes = [
 	"/",
 	"/features/",
@@ -33,8 +37,8 @@ export const routes = [
 	"/showcase/",
 	"/showcase/pi-enclosure/",
 	"/showcase/selene/",
-	"/releases/",
 	"/docs/",
+	"/developers/",
 	"/disclaimer/",
 	"/licenses/",
 	"/privacy/",
