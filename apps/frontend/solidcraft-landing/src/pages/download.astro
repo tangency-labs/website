@@ -17,7 +17,6 @@ const release = snapshotSchema.parse(snapshot);
 	title="Download SolidCraft · Desktop and CLI packages"
 >
 	<section class="page-intro container">
-		<p class="eyebrow">DESKTOP DOWNLOADS</p>
 		<h1>Download SolidCraft.</h1>
 		<p class="lead">
 			Every installer and package for the latest release is listed below as a
@@ -98,16 +97,13 @@ const release = snapshotSchema.parse(snapshot);
 				{formatDate(release.observedAt)}
 				. Enable JavaScript for live release updates.
 			</span>{" "}
-			<a href={site.releases}>Check GitHub Releases.</a>{" "}
-			Files are served directly by the upstream GitHub release. Signing has not
-			been independently verified here.
+			<a href={site.releases}>Check GitHub Releases.</a>
 		</p>
 	</section>
 	<section class="section section-alt">
 		<div class="container">
 			<div class="section-heading">
 				<div>
-					<p class="eyebrow">PACKAGE GUIDE</p>
 					<h2>Choose a package.</h2>
 				</div>
 			</div>
@@ -158,7 +154,6 @@ const release = snapshotSchema.parse(snapshot);
 	<section class="section" id="cli">
 		<div class="container story-grid">
 			<div>
-				<p class="eyebrow">AUTOMATION & AGENTS</p>
 				<h2>Looking for the CLI?</h2>
 				<p class="lead">
 					SolidCraft’s command line runs scripts, inspects designs, exports
@@ -197,7 +192,9 @@ const release = snapshotSchema.parse(snapshot);
 			<br>
 			Keep backups of your designs. File format and compatibility changes are
 			listed in the{" "}
-			<a data-release-notes href={release.notes}>{"release notes"}</a>.
+			<a data-release-notes href={release.notes}>{"release notes"}</a>. Designs
+			you saved in the browser app before November 3, 2026 can be{" "}
+			<a href={site.moveDesigns}>brought over to its new address</a>.
 		</div>
 		<details class="prose">
 			<summary>Development builds, Flatpak, and building from source</summary>

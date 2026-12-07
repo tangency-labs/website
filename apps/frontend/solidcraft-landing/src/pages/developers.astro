@@ -1,0 +1,121 @@
+---
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	description="SolidCraft's source code, contribution guide, build instructions, command line and scripting, plugins, and the SolidCore geometry kernel."
+	title="Developers & contributing · SolidCraft"
+>
+	<section class="page-intro container">
+		<h1>Developers & contributing.</h1>
+		<p class="lead">
+			SolidCraft is open source and written in Rust. Build it from source,
+			report bugs, improve the documentation, contribute code, or drive it from
+			scripts.
+		</p>
+		<div class="actions">
+			<a class="button primary" href={`${site.repo}/blob/main/CONTRIBUTING.md`}>
+				Contribution guide<Icon name="external" size={18} />
+			</a>
+			<a class="text-link" href={site.repo}>
+				Source on GitHub<Icon name="external" size={18} />
+			</a>
+		</div>
+	</section>
+	<section class="section section-alt" id="source">
+		<div class="container story-grid">
+			<h2>Source and builds.</h2>
+			<div class="prose">
+				<p>
+					The application, its command engine, the browser build, and the
+					documentation live in one repository. The building guide covers the
+					desktop app, the command line, and the browser build.
+				</p>
+				<div class="actions">
+					<a class="text-link" href={`${site.repo}/blob/main/docs/building.md`}>
+						Build from source<Icon name="external" size={18} />
+					</a>
+					<a class="text-link" href={`${site.docs}dev/contributing.html`}>
+						Developer guide<Icon name="external" size={18} />
+					</a>
+					<a class="text-link" href={`${site.docs}dev/architecture.html`}>
+						Architecture<Icon name="external" size={18} />
+					</a>
+					<a class="text-link" href={`${site.repo}/issues`}>
+						Issues<Icon name="external" size={18} />
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="section" id="automation">
+		<div class="container story-grid">
+			<h2>Command line, scripts, and AI agents.</h2>
+			<div class="prose">
+				<p>
+					The editor, the command line, and the browser app run the same
+					commands. A script is a list of those commands; the command line runs
+					it, exports the result, and renders images without a window. The
+					command line also provides a local MCP server for AI agents.
+				</p>
+				<div class="actions">
+					<a class="text-link" href={`${site.docs}reference/commands.html`}>
+						Command reference<Icon name="external" size={18} />
+					</a>
+					<a class="text-link" href="/mcp/"> MCP setup<Icon size={18} /> </a>
+					<a class="text-link" href="/download/#cli">
+						Download the command line<Icon size={18} />
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="section section-alt" id="plugins">
+		<div class="container story-grid">
+			<h2>Plugins.</h2>
+			<div class="prose">
+				<p>
+					The desktop app can load plugins built as WebAssembly components. The
+					plugin interface is experimental and may change between minor
+					versions.
+				</p>
+				<a class="text-link" href={`${site.docs}dev/plugins.html`}>
+					Writing a plugin<Icon name="external" size={18} />
+				</a>
+			</div>
+		</div>
+	</section>
+	<section class="section" id="kernel">
+		<div class="container story-grid">
+			<h2>SolidCore, the geometry kernel.</h2>
+			<div class="prose">
+				<p>
+					SolidCraft's modeling operations run on SolidCore, a geometry kernel
+					written in Rust and developed as its own project. Its progress reports
+					show port status and test results.
+				</p>
+				<div class="actions">
+					<a class="text-link" href="/solidcore/">
+						About SolidCore<Icon size={18} />
+					</a>
+					<a class="text-link" href={site.kernel}>
+						SolidCore source<Icon name="external" size={18} />
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="section section-alt" id="website">
+		<div class="container story-grid">
+			<h2>This website.</h2>
+			<div class="prose">
+				<p>The website is open source too.</p>
+				<a class="text-link" href="https://github.com/tangency-labs/website">
+					Website source<Icon name="external" size={18} />
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

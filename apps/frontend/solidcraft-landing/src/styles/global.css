@@ -417,17 +417,6 @@ code {
 	font-size: 14px;
 	margin-top: 22px;
 }
-.hero .eyebrow {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-.hero .eyebrow::before {
-	content: "";
-	width: 6px;
-	height: 6px;
-	background: var(--blue);
-}
 .hero-media {
 	min-width: 0;
 	margin-right: -88px;
@@ -465,17 +454,10 @@ code {
 	gap: 8px 15px;
 	margin-top: 36px;
 	color: var(--muted);
-	font-size: 12px;
-	font-family: "IBM Plex Mono", monospace;
+	font-size: 14px;
 }
 .release-line a {
 	color: var(--ink);
-}
-.release-line .dot {
-	width: 5px;
-	height: 5px;
-	border-radius: 50%;
-	background: var(--blue);
 }
 .workflow-strip {
 	display: grid;
@@ -617,7 +599,7 @@ code {
 }
 .feature-row {
 	display: grid;
-	grid-template-columns: 50px 1fr 1.1fr 24px;
+	grid-template-columns: 1fr 1.1fr 24px;
 	gap: 24px;
 	padding: 28px 0;
 	border-bottom: 1px solid var(--line);
@@ -831,6 +813,11 @@ code {
 }
 .page-intro .actions {
 	margin-top: 30px;
+}
+.byline {
+	color: var(--muted);
+	font-size: 14px;
+	margin-bottom: 10px;
 }
 .page-intro .breadcrumb {
 	margin-bottom: 32px;
@@ -1426,10 +1413,6 @@ tr:last-child td {
 	.hero {
 		padding-block: 40px 28px;
 	}
-	.hero .eyebrow {
-		font-size: 10px;
-		margin-bottom: 22px;
-	}
 	.hero h1 {
 		font-size: clamp(39px, 10vw, 48px);
 		margin-bottom: 22px;
@@ -1463,7 +1446,7 @@ tr:last-child td {
 	}
 	.hero .release-line {
 		margin-top: 24px;
-		font-size: 10px;
+		font-size: 13px;
 		gap: 6px 12px;
 	}
 	.product-media figcaption {
@@ -1500,19 +1483,19 @@ tr:last-child td {
 		font-size: 18px;
 	}
 	.feature-row {
-		grid-template-columns: 24px 1fr 20px;
-		gap: 14px;
+		grid-template-columns: 1fr 20px;
+		gap: 8px 14px;
 		padding-block: 24px;
 	}
 	.feature-row h3 {
 		font-size: 21px;
 	}
 	.feature-row p {
-		grid-column: 2;
+		grid-column: 1;
 		font-size: 15px;
 	}
 	.feature-row > svg {
-		grid-column: 3;
+		grid-column: 2;
 		grid-row: 1;
 	}
 	.core-diagram {

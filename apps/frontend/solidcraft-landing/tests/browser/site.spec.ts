@@ -82,7 +82,9 @@ test("interior pages reflow on mobile, and font failure preserves usable content
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	await expect(page.locator(".hero h1")).toBeVisible();
-	await expect(page.locator(".hero .actions a")).toHaveCount(6);
+	// Download, Other downloads, Release candidate, Try in your browser, and the
+	// release candidate browser link. The browser-designs move note is on /download/.
+	await expect(page.locator(".hero .actions a")).toHaveCount(5);
 	expect(
 		await page.evaluate(
 			() => document.documentElement.scrollWidth <= window.innerWidth,
@@ -107,7 +109,7 @@ test("hero actions stay visible and layouts reflow at representative widths", as
 		await expect(preRelease).toBeVisible();
 		expect(
 			await preRelease.evaluate((el) => el.scrollWidth <= el.clientWidth),
-			`Pre-release label fits at ${width}`,
+			`Release candidate label fits at ${width}`,
 		).toBe(true);
 		await expect(
 			actions.getByRole("link", { name: "try the release candidate" }),
@@ -228,10 +230,9 @@ test("no JavaScript preserves navigation, all packages, and selectable setup com
 	const page = await context.newPage();
 	await page.goto("/download/");
 	await expect(page.locator(".package")).toHaveCount(packageCount);
-	await page.locator(".mobile-menu summary").click();
 	await page
-		.locator(".mobile-menu")
-		.getByRole("link", { name: "MCP", exact: true })
+		.locator(".site-footer")
+		.getByRole("link", { name: "AI assistants", exact: true })
 		.click();
 	await expect(
 		page.locator("pre").filter({ hasText: "claude mcp add solidcraft" }),
@@ -450,7 +451,7 @@ const rcList = (tag: string) => [
 	},
 ];
 
-test("pre-release button is a plain link to the release candidate for this system", async ({
+test("release candidate button is a plain link to the release candidate for this system", async ({
 	page,
 }) => {
 	const windows = systems.find((system) => system.name === "Windows x64");
@@ -476,7 +477,7 @@ test("pre-release button is a plain link to the release candidate for this syste
 	expect(downloads).toEqual([]);
 });
 
-test("pre-release button goes to the list when the list can't load, and hides with no candidate", async ({
+test("release candidate button goes to the list when the list can't load, and hides with no candidate", async ({
 	page,
 }) => {
 	await page.route(releaseListEndpoint, (route) =>

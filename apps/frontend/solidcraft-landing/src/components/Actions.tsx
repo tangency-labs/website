@@ -66,13 +66,13 @@ export default function Actions({
 							<a
 								aria-label={
 									candidateArtifact && candidate.status === "ready"
-										? `Download pre-release ${candidate.candidate.tag} for ${candidateArtifact.platform}`
-										: "Pre-release downloads"
+										? `Download release candidate ${candidate.candidate.tag} for ${candidateArtifact.platform}`
+										: "Release candidate downloads"
 								}
 								className="small pre-release-download"
 								href={candidateArtifact?.url ?? site.rcDownloads}
 							>
-								Pre-release
+								Release candidate
 							</a>
 						)}
 					</div>
@@ -84,16 +84,12 @@ export default function Actions({
 			</a>
 			{versions && (
 				<p className="small muted" style={{ flexBasis: "100%" }}>
-					Other versions:{" "}
+					Testing the next version?{" "}
 					<a className="text-link" href={site.appRc}>
-						try the release candidate
-					</a>
-					. It can break, and designs saved in it may not open in the stable
-					version. Designs you saved in the browser before November 3 can be{" "}
-					<a className="text-link" href={site.moveDesigns}>
-						brought over to the new address
-					</a>
-					.
+						Try the release candidate
+					</a>{" "}
+					in your browser. Designs saved in it may not open in the stable
+					version.
 				</p>
 			)}
 		</div>

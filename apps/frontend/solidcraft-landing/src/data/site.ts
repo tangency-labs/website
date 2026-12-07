@@ -18,10 +18,8 @@ export const site = {
 export const guide = (chapter: string) => `${site.docs}guide/${chapter}.html`;
 export const nav = [
 	{ label: "Features", href: "/features/" },
-	{ label: "MCP", href: "/mcp/" },
-	{ label: "SolidCore", href: "/solidcore/" },
+	{ label: "Showcase", href: "/showcase/" },
 	{ label: "Docs", href: site.docs },
-	{ label: "GitHub", href: site.repo },
 	{ label: "Discord", href: site.discordInvite },
 ];
 export const routes = [
@@ -35,6 +33,7 @@ export const routes = [
 	"/showcase/selene/",
 	"/releases/",
 	"/docs/",
+	"/developers/",
 	"/disclaimer/",
 	"/licenses/",
 	"/privacy/",
