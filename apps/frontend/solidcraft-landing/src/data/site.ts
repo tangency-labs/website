@@ -31,7 +31,6 @@ export const routes = [
 	"/showcase/",
 	"/showcase/pi-enclosure/",
 	"/showcase/selene/",
-	"/releases/",
 	"/docs/",
 	"/developers/",
 	"/disclaimer/",

@@ -66,13 +66,13 @@ export default function Actions({
 							<a
 								aria-label={
 									candidateArtifact && candidate.status === "ready"
-										? `Download release candidate ${candidate.candidate.tag} for ${candidateArtifact.platform}`
-										: "Release candidate downloads"
+										? `Download the newest version, ${candidate.candidate.tag}, for ${candidateArtifact.platform}`
+										: "Newest version downloads"
 								}
 								className="small pre-release-download"
 								href={candidateArtifact?.url ?? site.rcDownloads}
 							>
-								Release candidate
+								Newest version
 							</a>
 						)}
 					</div>
@@ -84,12 +84,11 @@ export default function Actions({
 			</a>
 			{versions && (
 				<p className="small muted" style={{ flexBasis: "100%" }}>
-					Testing the next version?{" "}
+					Want the newest version?{" "}
 					<a className="text-link" href={site.appRc}>
-						Try the release candidate
-					</a>{" "}
-					in your browser. Designs saved in it may not open in the stable
-					version.
+						Try it in your browser
+					</a>
+					. Designs saved in it may not open in the current release.
 				</p>
 			)}
 		</div>

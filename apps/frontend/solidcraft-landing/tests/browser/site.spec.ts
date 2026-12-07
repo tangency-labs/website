@@ -82,8 +82,8 @@ test("interior pages reflow on mobile, and font failure preserves usable content
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	await expect(page.locator(".hero h1")).toBeVisible();
-	// Download, Other downloads, Release candidate, Try in your browser, and the
-	// release candidate browser link. The browser-designs move note is on /download/.
+	// Download, Other downloads, Newest version, Try in your browser, and the
+	// newest version browser link. The browser-designs move note is on /download/.
 	await expect(page.locator(".hero .actions a")).toHaveCount(5);
 	expect(
 		await page.evaluate(
@@ -109,10 +109,10 @@ test("hero actions stay visible and layouts reflow at representative widths", as
 		await expect(preRelease).toBeVisible();
 		expect(
 			await preRelease.evaluate((el) => el.scrollWidth <= el.clientWidth),
-			`Release candidate label fits at ${width}`,
+			`Newest version label fits at ${width}`,
 		).toBe(true);
 		await expect(
-			actions.getByRole("link", { name: "try the release candidate" }),
+			actions.getByRole("link", { name: "Try it in your browser" }),
 		).toHaveAttribute("href", site.appRc);
 		expect(
 			await page.evaluate(
@@ -451,7 +451,7 @@ const rcList = (tag: string) => [
 	},
 ];
 
-test("release candidate button is a plain link to the release candidate for this system", async ({
+test("newest version button is a plain link to the newest version for this system", async ({
 	page,
 }) => {
 	const windows = systems.find((system) => system.name === "Windows x64");
@@ -477,7 +477,7 @@ test("release candidate button is a plain link to the release candidate for this
 	expect(downloads).toEqual([]);
 });
 
-test("release candidate button goes to the list when the list can't load, and hides with no candidate", async ({
+test("newest version button goes to the list when the list can't load, and hides with none", async ({
 	page,
 }) => {
 	await page.route(releaseListEndpoint, (route) =>
@@ -627,5 +627,5 @@ test("download page lists every platform's packages as direct links", async ({
 	await expect(page.locator("[data-homebrew]")).toContainText(
 		"brew install --cask tangency-labs/tap/solidcraft",
 	);
-	await expect(page.locator("#code-signing")).toContainText("SignPath");
+	await expect(page.locator("#code-signing")).toContainText("notarized");
 });

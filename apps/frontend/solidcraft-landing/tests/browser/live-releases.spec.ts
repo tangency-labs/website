@@ -68,9 +68,8 @@ test("a new GitHub release updates packages, metadata, CTA and other pages witho
 	);
 	await page.goto("/");
 	await expect(page.locator("[data-release-tag]").first()).toHaveText(newerTag);
-	await page.goto("/releases/");
-	await expect(page.locator("[data-release-tag]")).toHaveText(newerTag);
-	await expect(page.locator("article")).toContainText("v0.12.0");
+	await page.goto("/download/");
+	await expect(page.locator("[data-release-tag]").first()).toHaveText(newerTag);
 	expect(requests).toBe(1); // One shared request, cached across navigation.
 });
 

@@ -36,7 +36,7 @@ const release = snapshotSchema.parse(snapshot);
 		id="release-candidate"
 	>
 		<div class="notice">
-			<h2 id="release-candidate-heading">Download the release candidate</h2>
+			<h2 id="release-candidate-heading">Download the newest version</h2>
 			<p>
 				This is the next version, for people who want to test it early. It can
 				break, and designs saved in it may not open in the stable version, so
@@ -46,7 +46,7 @@ const release = snapshotSchema.parse(snapshot);
 			<ReleaseCandidateDownloads client:load />
 			<noscript>
 				<p class="small muted">
-					Find release candidates on
+					Find the newest version on
 					<a href={site.releases}>GitHub Releases</a>.
 				</p>
 			</noscript>
@@ -178,12 +178,12 @@ const release = snapshotSchema.parse(snapshot);
 		<div class="notice">
 			<strong>Code signing</strong>
 			<br>
-			Windows builds will be signed using SignPath. Free code signing provided
-			by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by{" "}
-			<a href="https://signpath.org/">SignPath Foundation</a>. This is being set
-			up, and current Windows builds are not signed yet. macOS builds are being
-			set up for Apple Developer ID signing and notarization. Until then, verify
-			downloads against the published checksums.
+			The macOS app is signed with Tangency Labs’ Apple Developer ID and
+			notarized by Apple. The Windows app, command-line tool, and installer are
+			not signed yet, so Windows may warn you before it opens them. Linux and
+			the other packages are not signed. Every release lists the SHA-256 of each
+			file in its checksums file.{" "}
+			<a href={`${site.docs}code-signing-policy.html`}>Code signing policy</a>.
 		</div>
 	</section>
 	<section class="container" style="padding-bottom:80px">
