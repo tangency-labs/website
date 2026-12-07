@@ -112,7 +112,7 @@ test("hero actions stay visible and layouts reflow at representative widths", as
 			`Early access label fits at ${width}`,
 		).toBe(true);
 		await expect(
-			actions.getByRole("link", { name: "Try it in your browser" }),
+			actions.getByRole("link", { name: "app-rc.solidcraft.io" }),
 		).toHaveAttribute("href", site.appRc);
 		expect(
 			await page.evaluate(
@@ -362,7 +362,7 @@ test("missing route returns an actual 404 and security headers are enforced", as
 		"object-src 'none'",
 	);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-		"This page isn’t here.",
+		"Page not found",
 	);
 	await page.getByRole("link", { name: "Back to SolidCraft" }).click();
 	await expect(page).toHaveURL("/");

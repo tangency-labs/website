@@ -13,10 +13,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
 	<section class="page-intro container intro-grid">
 		<div>
-			<h1>Connect an AI agent<br>to SolidCraft.</h1>
+			<h1>MCP server for AI agents</h1>
 			<p class="lead">
-				SolidCraft’s local Model Context Protocol (MCP) server lets compatible
-				AI agents run modeling commands, inspect geometry, and edit designs.
+				SolidCraft includes a local Model Context Protocol (MCP) server. An AI
+				agent connected to it can run modeling commands and measure the result.
 			</p>
 			<div class="actions">
 				<a class="button primary" href="#setup">Set up MCP<Icon size={18} /></a>
@@ -46,36 +46,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 		<div class="container">
 			<div class="section-heading">
 				<div>
-					<h2>Build. Inspect. Revise. Check.</h2>
+					<h2>How an agent works with a design</h2>
 				</div>
 				<a class="text-link" href="/showcase/selene/">
 					View the SELENE model<Icon size={18} />
 				</a>
 			</div>
 			<p class="lead">
-				An agent uses the same command engine as the editor. It can change the
-				model, inspect the result, and use that feedback to make another change.
+				An agent runs the same commands as the editor. After each change it can
+				read back measurements and a screenshot before deciding on the next one.
 			</p>
 			<div class="process">
 				<div>
-					<h3>Create features.</h3>
-					<p>Create geometry and features through the command interface.</p>
+					<h3>Modeling</h3>
+					<p>Sketches and features are created through commands.</p>
 				</div>
 				<div>
-					<h3>Inspect geometry.</h3>
-					<p>Read parameters, measure geometry, and request a screenshot.</p>
+					<h3>Inspection</h3>
+					<p>Parameters, measurements and screenshots.</p>
 				</div>
 				<div>
-					<h3>Edit parameters.</h3>
+					<h3>Edits</h3>
+					<p>A parameter or feature changes and the design history is kept.</p>
+				</div>
+				<div>
+					<h3>Undo and save</h3>
 					<p>
-						Adjust a parameter or operation while retaining the design history.
-					</p>
-				</div>
-				<div>
-					<h3>Check the result.</h3>
-					<p>
-						Inspect the result before saving, exporting, or making another
-						change.
+						Undo and redo work as in the editor. Saving and exporting are
+						separate commands.
 					</p>
 				</div>
 			</div>
@@ -83,7 +81,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section" id="tools">
 		<div class="container">
-			<h2>Available commands.</h2>
+			<h2>Tools</h2>
 			<div
 				aria-label="Selected MCP tool categories"
 				class="format-table-wrapper"
@@ -134,13 +132,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section" id="modes" style="padding-top:0">
 		<div class="container">
-			<h2>Headless, or alongside the app.</h2>
+			<h2>Operating modes</h2>
 			<div class="two-column" style="margin-top:36px">
 				<div class="mode">
-					<h3>A design session without a window.</h3>
+					<h3>Headless</h3>
 					<p>
-						Use the CLI for scripted modeling, measurement, export, and
-						screenshots rendered on the CPU.
+						The command line runs its own design session with no window.
+						Screenshots are rendered on the CPU.
 					</p>
 					<CodeBlock
 						command="solidcraft-cli mcp"
@@ -149,10 +147,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 					/>
 				</div>
 				<div class="mode">
-					<h3>Watch the agent work.</h3>
+					<h3>Connected to the desktop app</h3>
 					<p>
-						Start the desktop app’s control channel, then connect the MCP server
-						on the same machine.
+						The MCP server connects to a running desktop app on the same
+						machine, so the changes appear in its window.
 					</p>
 					<CodeBlock
 						command={"solidcraft --control 7878\nsolidcraft-cli mcp --connect 127.0.0.1:7878"}
@@ -166,7 +164,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	<section class="section section-alt" id="setup">
 		<div class="container story-grid">
 			<div>
-				<h2>Configure your MCP client.</h2>
+				<h2>Setup</h2>
 				<p class="lead">
 					Install the CLI for your system and make{" "}<code>
 						solidcraft-cli
@@ -199,26 +197,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	<section class="section" id="permissions">
 		<div class="container story-grid">
 			<div>
-				<h2>File access and<br>AI provider settings.</h2>
+				<h2>Permissions and privacy</h2>
 				<p class="lead">
-					Review agent-assisted changes as you would any design change.
-					Understand the connection, file scope, and your AI provider’s data
-					handling.
+					Agent changes are ordinary design changes and can be reviewed and
+					undone the same way.
 				</p>
 			</div>
 			<div class="prose">
-				<h3>Allowed folders.</h3>
+				<h3>Allowed folders</h3>
 				<p>
-					The server documents which design, recovery, scratch, and explicitly
-					allowed folders its tools can access. Additional paths require
-					explicit configuration. Read the exact file-access rules before
-					granting access.
+					The server's tools reach files only in its allowed folders: the open
+					design's folder, folders the agent opened or saved designs in,
+					SolidCraft's recovery folder, the server's scratch folder, and any
+					folder added with <code>--allow-path</code>. The setup guide lists the
+					exact rules.
 				</p>
-				<h3>Data sent to your AI provider.</h3>
+				<h3>Data sent to your AI provider</h3>
 				<p>
-					The MCP server runs on your machine, but your AI client may send
-					prompts, tool output, and screenshots to its provider. Check your
-					client’s privacy settings.
+					The MCP server runs on your machine. Your AI client may send prompts,
+					tool output and screenshots to its provider, as set in the client’s
+					privacy settings.
 				</p>
 				<a class="text-link" href={guide("mcp")}>
 					Permissions & troubleshooting<Icon name="external" size={18} />

@@ -17,16 +17,16 @@ const source = `${site.repo}/tree/52e5bc114e74ab8b8c3127f25463af53c7c36768/examp
 			<a href="/showcase/">Showcase</a>{" "}/ Parametric enclosure
 		</p>
 		<p class="byline">By SolidCraft contributors</p>
-		<h1>Raspberry Pi enclosure.</h1>
+		<h1>Raspberry Pi enclosure</h1>
 		<p class="lead">
-			Build a Raspberry Pi 4 enclosure with mounting posts, port cutouts, and
-			vents, then change its height from 24 to 32 mm.
+			A Raspberry Pi 4 enclosure with mounting posts, port cutouts and vents. At
+			the end of the demo its height changes from 24 to 32 mm.
 		</p>
 	</section>
 	<div class="container full-demo"><Video model="enclosure" /></div>
 	<div class="container model-details">
 		<div>
-			<h2>How the enclosure is modeled.</h2>
+			<h2>Modeling steps</h2>
 			<p>
 				The demonstration starts with a sketch dimensioned from board
 				parameters, then extrudes, fillets, and shells it into an enclosure.
@@ -37,15 +37,13 @@ const source = `${site.repo}/tree/52e5bc114e74ab8b8c3127f25463af53c7c36768/examp
 				and a PETG material defined in the design.
 			</p>
 			<p>
-				Finally, the height parameter changes from 24 to 32 mm, and the model
-				rebuilds. The visible recording compresses the workflow to 6× playback
-				with the pauses between actions removed.
+				The height parameter then changes from 24 to 32 mm and the model
+				rebuilds. The recording plays at 6× with pauses removed.
 			</p>
-			<h2 style="margin-top:40px">Recording script and guides.</h2>
+			<h2 style="margin-top:40px">Recording script</h2>
 			<p>
-				The source recording script and the maintained modeling guides describe
-				how the example is created. Use them in your own environment and inspect
-				the result before adapting it to a real part.
+				The recording script builds the same model from an empty design. The
+				parameters and solid features guides explain each step.
 			</p>
 			<a class="text-link" href={source}>
 				Inspect the recording source<Icon name="external" size={18} />

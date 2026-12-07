@@ -95,7 +95,7 @@ export default function DownloadSelector() {
 							{a.cli === "yes" ? " · CLI only" : ""}
 						</p>
 						<a
-							aria-label={`Download ${a.platform} ${a.architecture} ${kindLabel(a.kind)} ${tag} — ${a.name}`}
+							aria-label={`Download ${a.platform} ${a.architecture} ${kindLabel(a.kind)} ${tag}, ${a.name}`}
 							className="button secondary"
 							href={a.url}
 						>

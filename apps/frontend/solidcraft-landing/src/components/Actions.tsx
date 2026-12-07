@@ -84,11 +84,11 @@ export default function Actions({
 			</a>
 			{versions && (
 				<p className="small muted" style={{ flexBasis: "100%" }}>
-					Want early access?{" "}
+					Early access in the browser:{" "}
 					<a className="text-link" href={site.appRc}>
-						Try it in your browser
+						app-rc.solidcraft.io
 					</a>
-					. Designs saved in it may not open in the current release.
+					. Designs saved there may not open in the current release.
 				</p>
 			)}
 		</div>

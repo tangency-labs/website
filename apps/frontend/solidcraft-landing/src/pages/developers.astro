@@ -9,11 +9,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	title="Developers & contributing · SolidCraft"
 >
 	<section class="page-intro container">
-		<h1>Developers & contributing.</h1>
+		<h1>Developers and contributors</h1>
 		<p class="lead">
-			SolidCraft is open source and written in Rust. Build it from source,
-			report bugs, improve the documentation, contribute code, or drive it from
-			scripts.
+			SolidCraft is open source and written in Rust. This page links the source
+			code, build instructions, contribution guide, scripting and plugin
+			documentation, and the geometry kernel.
 		</p>
 		<div class="actions">
 			<a class="button primary" href={`${site.repo}/blob/main/CONTRIBUTING.md`}>
@@ -26,12 +26,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section section-alt" id="source">
 		<div class="container story-grid">
-			<h2>Source and builds.</h2>
+			<h2>Source and builds</h2>
 			<div class="prose">
 				<p>
-					The application, its command engine, the browser build, and the
-					documentation live in one repository. The building guide covers the
-					desktop app, the command line, and the browser build.
+					The application and its documentation are in one repository. The
+					building guide covers the desktop app, the command line and the
+					browser build.
 				</p>
 				<div class="actions">
 					<a class="text-link" href={`${site.repo}/blob/main/docs/building.md`}>
@@ -52,7 +52,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section" id="automation">
 		<div class="container story-grid">
-			<h2>Command line, scripts, and AI agents.</h2>
+			<h2>Command line and scripts</h2>
 			<div class="prose">
 				<p>
 					The editor, the command line, and the browser app run the same
@@ -74,7 +74,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section section-alt" id="plugins">
 		<div class="container story-grid">
-			<h2>Plugins.</h2>
+			<h2>Plugins</h2>
 			<div class="prose">
 				<p>
 					The desktop app can load plugins built as WebAssembly components. The
@@ -89,7 +89,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section" id="kernel">
 		<div class="container story-grid">
-			<h2>SolidCore, the geometry kernel.</h2>
+			<h2>SolidCore geometry kernel</h2>
 			<div class="prose">
 				<p>
 					SolidCraft's modeling operations run on SolidCore, a geometry kernel
@@ -109,9 +109,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 	</section>
 	<section class="section section-alt" id="website">
 		<div class="container story-grid">
-			<h2>This website.</h2>
+			<h2>Website</h2>
 			<div class="prose">
-				<p>The website is open source too.</p>
+				<p>The source for solidcraft.io is on GitHub.</p>
 				<a class="text-link" href="https://github.com/tangency-labs/website">
 					Website source<Icon name="external" size={18} />
 				</a>
