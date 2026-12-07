@@ -1,6 +1,7 @@
 ---
-import { nav } from "../data/site";
+import { nav, socialNav } from "../data/site";
 import Actions from "./Actions";
+import BrandMark from "./BrandMark.astro";
 import MobileMenu from "./MobileMenu";
 
 const path = Astro.url.pathname;
@@ -21,6 +22,13 @@ const path = Astro.url.pathname;
 					{item.label}
 				</a>
 			))}
+			<span class="nav-icons">
+				{socialNav.map((item) => (
+					<a aria-label={item.label} href={item.href} title={item.label}>
+						<BrandMark name={item.icon} />
+					</a>
+				))}
+			</span>
 		</nav>
 		<div class="desktop-actions"><Actions compact /></div>
 		<MobileMenu path={path} client:media="(max-width: 1200px)" />

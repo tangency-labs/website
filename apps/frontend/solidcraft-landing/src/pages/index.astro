@@ -6,6 +6,7 @@ import LiveRelease from "../components/LiveRelease.astro";
 import ShowcaseCards from "../components/ShowcaseCards.astro";
 import Video from "../components/Video.astro";
 import release from "../data/releases.json";
+import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { homeStructuredData } from "../lib/structured-data";
 ---
@@ -22,7 +23,7 @@ import { homeStructuredData } from "../lib/structured-data";
 	/>
 	<section class="hero">
 		<div class="container hero-grid">
-			<div>
+			<div class="hero-text">
 				<h1>SolidCraft is parametric 3D CAD.</h1>
 				<p class="lead">
 					It runs on Windows, macOS, and Linux, and in a browser. Parts are
@@ -30,31 +31,31 @@ import { homeStructuredData } from "../lib/structured-data";
 					also does assemblies, sheet metal, 2D drawings, and STEP import and
 					export.
 				</p>
-				<Actions direct versions client:load />
 			</div>
-			<div class="hero-media"><Video model="enclosure" /></div>
-		</div>
-		<div class="container release-line">
-			<a href="/download/">
-				Current version: <span data-release-tag>{release.tag}</span>
-			</a>
-			<span>The browser app needs no installation.</span>
+			<div class="hero-media">
+				<Video caption={false} model="enclosure" />
+			</div>
+			<div class="hero-actions"><Actions direct client:load /></div>
 		</div>
 	</section>
 	<div class="container workflow-strip">
 		<div>
+			<img alt="" height="32" src="/icons/app/sketch.svg" width="32">
 			<h2>Sketching</h2>
 			<p>Lines, arcs, splines, and text, with dimensions and constraints.</p>
 		</div>
 		<div>
+			<img alt="" height="32" src="/icons/app/extrude.svg" width="32">
 			<h2>Solid modeling</h2>
 			<p>Extrude, revolve, sweep, loft, fillet, shell, holes, and threads.</p>
 		</div>
 		<div>
+			<img alt="" height="32" src="/icons/app/joint.svg" width="32">
 			<h2>Assemblies</h2>
 			<p>Joints, motion studies, interference checks, and mass properties.</p>
 		</div>
 		<div>
+			<img alt="" height="32" src="/icons/app/drawing.svg" width="32">
 			<h2>Drawings</h2>
 			<p>Sheets with views, dimensions, and balloons, exported as PDF.</p>
 		</div>
@@ -183,6 +184,9 @@ import { homeStructuredData } from "../lib/structured-data";
 				</a>
 			</div>
 			<ShowcaseCards />
+			<a class="text-link" href={site.workshop} style="margin-top:32px">
+				More on the Workshop<Icon name="external" size={18} />
+			</a>
 		</div>
 	</section>
 	<section class="section section-alt">

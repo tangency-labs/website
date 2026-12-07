@@ -231,6 +231,16 @@ code {
 	text-decoration-color: var(--blue);
 	text-underline-offset: 10px;
 }
+.desktop-nav .nav-icons {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-left: 4px;
+}
+.desktop-nav .nav-icons a {
+	display: inline-flex;
+	padding: 10px 2px;
+}
 .desktop-actions {
 	margin-left: 10px;
 }
@@ -389,8 +399,22 @@ code {
 	position: relative;
 	display: grid;
 	grid-template-columns: 1fr 1.25fr;
-	gap: 48px;
+	grid-template-areas:
+		"text media"
+		"actions media";
+	column-gap: 48px;
 	align-items: center;
+}
+.hero-text {
+	grid-area: text;
+	align-self: end;
+}
+.hero-media {
+	grid-area: media;
+}
+.hero-actions {
+	grid-area: actions;
+	align-self: start;
 }
 .hero h1 {
 	font-size: clamp(44px, 4.8vw, 70px);
@@ -473,6 +497,10 @@ code {
 	color: var(--blue);
 	display: block;
 	margin-bottom: 8px;
+}
+.workflow-strip img {
+	display: block;
+	margin-bottom: 10px;
 }
 .workflow-strip h2 {
 	font-size: 16px;
@@ -1340,7 +1368,11 @@ tr:last-child td {
 	}
 	.hero-grid {
 		grid-template-columns: 1fr;
-		gap: 40px;
+		grid-template-areas:
+			"text"
+			"media"
+			"actions";
+		gap: 32px;
 	}
 	.hero h1 {
 		font-size: 64px;

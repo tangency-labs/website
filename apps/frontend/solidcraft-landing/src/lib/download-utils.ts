@@ -51,6 +51,19 @@ export function detectArchitecture(identity: string): Architecture | "" {
 	return "";
 }
 
+// Phones and tablets: they can't install the desktop app, so the home page
+// leads with the browser app there.
+export function isMobileDevice(browser: {
+	userAgent: string;
+	platform: string;
+	maxTouchPoints?: number;
+}) {
+	return (
+		/Android|iPhone|iPad|iPod|Mobile/i.test(browser.userAgent) ||
+		(/Mac/i.test(browser.platform) && (browser.maxTouchPoints ?? 0) > 1)
+	);
+}
+
 export async function detectDownloadSystem(browser: Navigator) {
 	const platform = detectPlatform(browser);
 	let architecture: Architecture | "" =

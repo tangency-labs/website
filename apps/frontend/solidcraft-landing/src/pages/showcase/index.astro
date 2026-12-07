@@ -1,27 +1,86 @@
 ---
 import ClosingCTA from "../../components/ClosingCTA.astro";
+import Icon from "../../components/Icon.astro";
 import ShowcaseCards from "../../components/ShowcaseCards.astro";
+import { site } from "../../data/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const videos = [
+	{
+		src: "/media/workshop-car-suspension.mp4",
+		poster: "/media/workshop-car-suspension.jpg",
+		width: 854,
+		height: 480,
+		label: "Car suspension animation: steering, body roll, and braking",
+		caption: "Car suspension by Ahmad, CC0. Steering, body roll, and braking.",
+		href: `${site.workshop}model/ahmad/car-suspension`,
+	},
+	{
+		src: "/media/workshop-radial-engine.mp4",
+		poster: "/media/workshop-radial-engine.jpg",
+		width: 1080,
+		height: 810,
+		label: "Radial engine animation",
+		caption: "Radial engine by Ahmad, CC0.",
+		href: `${site.workshop}model/ahmad/radial-engine`,
+	},
+];
 ---
 
 <BaseLayout
-	description="Example models made in SolidCraft: a parametric Raspberry Pi enclosure and the SELENE rover assembly, with sources and recording details."
+	description="Models made in SolidCraft and published on the SolidCraft Workshop: a car suspension, a radial engine, the Saturn V F-1 engine, and the SELENE rover."
 	title="Made with SolidCraft · Example models"
 >
 	<section class="page-intro container">
 		<h1>Showcase</h1>
 		<p class="lead">
-			Two example models: an enclosure modeled step by step, and a rover
-			assembly whose feature history is replayed. Each page lists the source and
-			how the recording was made.
+			Models made in SolidCraft by its users. Most are published on the
+			SolidCraft Workshop, where the design files can be downloaded and opened.
 		</p>
+		<a class="text-link" href={site.workshop}>
+			More on the Workshop<Icon name="external" size={18} />
+		</a>
+	</section>
+	<section class="container" style="padding-bottom:56px">
+		<h2 class="sr-only">Models</h2>
+		<ShowcaseCards />
+	</section>
+	<section class="container" style="padding-bottom:56px">
+		<h2>Videos</h2>
+		<div class="showcase-grid" style="margin-top:32px">
+			{videos.map((video) => (
+				<figure class="product-media">
+					<video
+						aria-label={video.label}
+						controls
+						height={video.height}
+						muted
+						playsinline
+						poster={video.poster}
+						preload="none"
+						width={video.width}
+					>
+						<source src={video.src} type="video/mp4">
+					</video>
+					<figcaption>
+						{video.caption} <a href={video.href}>Workshop page</a>
+					</figcaption>
+				</figure>
+			))}
+		</div>
 	</section>
 	<section class="container" style="padding-bottom:80px">
-		<h2 class="sr-only">Model stories</h2>
-		<ShowcaseCards />
+		<h2>Enclosure demo</h2>
+		<p class="lead" style="margin-top:16px">
+			A Raspberry Pi 4 enclosure modeled from an empty design, with a height
+			change from 24 to 32 mm at the end.
+		</p>
+		<a class="text-link" href="/showcase/pi-enclosure/" style="margin-top:16px">
+			Enclosure demo<Icon size={18} />
+		</a>
 		<p class="small muted" style="margin-top:32px">
-			These examples demonstrate modeling workflows. They are not presented as
-			manufactured or independently validated designs.
+			These are modeling examples. They are not presented as manufactured or
+			independently validated designs.
 		</p>
 	</section>
 	<ClosingCTA />

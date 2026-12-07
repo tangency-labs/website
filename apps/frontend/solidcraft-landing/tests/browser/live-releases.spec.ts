@@ -66,8 +66,6 @@ test("a new GitHub release updates packages, metadata, CTA and other pages witho
 			`releases/download/${newerTagRe}/solidcraft-${newerVersionRe}-linux-aarch64\\.deb$`,
 		),
 	);
-	await page.goto("/");
-	await expect(page.locator("[data-release-tag]").first()).toHaveText(newerTag);
 	await page.goto("/download/");
 	await expect(page.locator("[data-release-tag]").first()).toHaveText(newerTag);
 	expect(requests).toBe(1); // One shared request, cached across navigation.

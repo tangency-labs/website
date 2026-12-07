@@ -1,40 +1,66 @@
 ---
+import { site } from "../data/site";
 import Icon from "./Icon.astro";
+
+const model = (path: string) => `${site.workshop}model/${path}`;
+const cards = [
+	{
+		href: model("ahmad/car-suspension"),
+		image: "/media/workshop-car-suspension.jpg",
+		alt: "A double-wishbone front suspension with coil springs, brake discs, and steering rack",
+		title: "Car suspension",
+		text: "A double-wishbone front suspension with steering and brakes.",
+		byline: "By Ahmad · CC0",
+		external: true,
+	},
+	{
+		href: model("ahmad/radial-engine"),
+		image: "/media/workshop-radial-engine.jpg",
+		alt: "A seven-cylinder radial engine assembly with pushrods and reduction gearing",
+		title: "Radial engine",
+		text: "A seven-cylinder radial engine assembly.",
+		byline: "By Ahmad · CC0",
+		external: true,
+	},
+	{
+		href: model("madhav-sonkusare/saturn-v-f-1-engine-exterior-cad-assembly"),
+		image: "/media/workshop-f1-engine.jpg",
+		alt: "A rendered model of the F-1 rocket engine with its nozzle extension, turbopump, and exhaust manifold",
+		title: "Saturn V F-1 engine",
+		text: "An exterior model of the F-1 rocket engine, built as an assembly.",
+		byline: "By Madhav Sonkusare · CC BY 4.0",
+		external: true,
+	},
+	{
+		href: "/showcase/selene/",
+		image: "/media/rover-poster.jpg",
+		alt: "The SELENE scientific rover assembly in the SolidCraft editor",
+		title: "SELENE rover",
+		text: "A rover assembly modeled by an AI agent through SolidCraft’s MCP server.",
+		byline: "By 0xlillith",
+		external: false,
+	},
+];
 ---
 
 <div class="showcase-grid">
-	<a class="showcase-card" href="/showcase/pi-enclosure/">
-		<img
-			alt="A teal Raspberry Pi enclosure with port cutouts, vents, and internal standoffs in the SolidCraft editor"
-			height="900"
-			loading="lazy"
-			src="/media/enclosure-poster.jpg"
-			width="1600"
-		>
-		<div class="card-meta">
-			<div>
-				<p class="byline">By SolidCraft contributors</p>
-				<h3>Raspberry Pi enclosure</h3>
-				<p>An enclosure modeled with named parameters, then resized.</p>
+	{cards.map((card) => (
+		<a class="showcase-card" href={card.href}>
+			<img
+				alt={card.alt}
+				height="900"
+				loading="lazy"
+				src={card.image}
+				width="1600"
+			>
+			<div class="card-meta">
+				<div>
+					<p class="byline">{card.byline}</p>
+					<h3>{card.title}</h3>
+					<p>{card.text}</p>
+				</div>
+				<Icon name={card.external ? "external" : "arrow"} />
 			</div>
-			<Icon name="external" />
-		</div>
-	</a>
-	<a class="showcase-card" href="/showcase/selene/">
-		<img
-			alt="The SELENE scientific rover assembly in the SolidCraft editor"
-			height="900"
-			loading="lazy"
-			src="/media/rover-poster.jpg"
-			width="1600"
-		>
-		<div class="card-meta">
-			<div>
-				<p class="byline">By 0xlillith</p>
-				<h3>SELENE rover</h3>
-				<p>A rover assembly modeled through SolidCraft’s MCP server.</p>
-			</div>
-			<Icon name="external" />
-		</div>
-	</a>
+		</a>
+	))}
 </div>

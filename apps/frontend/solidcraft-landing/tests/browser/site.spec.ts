@@ -82,9 +82,9 @@ test("interior pages reflow on mobile, and font failure preserves usable content
 	await page.emulateMedia({ reducedMotion: "reduce" });
 	await page.goto("/");
 	await expect(page.locator(".hero h1")).toBeVisible();
-	// Download, Other downloads, Early access, Try in your browser, and the
-	// early access browser link. The browser-designs move note is on /download/.
-	await expect(page.locator(".hero .actions a")).toHaveCount(5);
+	// Download, Other downloads, and Try in your browser. Early access is only
+	// on /download/.
+	await expect(page.locator(".hero .actions a")).toHaveCount(3);
 	expect(
 		await page.evaluate(
 			() => document.documentElement.scrollWidth <= window.innerWidth,
@@ -105,15 +105,7 @@ test("hero actions stay visible and layouts reflow at representative widths", as
 		await expect(
 			actions.getByRole("link", { name: "Try in your browser" }),
 		).toHaveAttribute("href", site.app);
-		const preRelease = actions.locator(".pre-release-download");
-		await expect(preRelease).toBeVisible();
-		expect(
-			await preRelease.evaluate((el) => el.scrollWidth <= el.clientWidth),
-			`Early access label fits at ${width}`,
-		).toBe(true);
-		await expect(
-			actions.getByRole("link", { name: "app-rc.solidcraft.io" }),
-		).toHaveAttribute("href", site.appRc);
+		await expect(actions.locator(".pre-release-download")).toHaveCount(0);
 		expect(
 			await page.evaluate(
 				() => document.documentElement.scrollWidth <= window.innerWidth,
@@ -451,49 +443,6 @@ const rcList = (tag: string) => [
 	},
 ];
 
-test("early access button is a plain link to the early access build for this system", async ({
-	page,
-}) => {
-	const windows = systems.find((system) => system.name === "Windows x64");
-	if (!windows) throw new Error("no Windows x64 system in the list");
-	await spoof(page, windows.platform, windows.agent);
-	await page.route(releaseListEndpoint, (route) =>
-		route.fulfill({ json: rcList("v9.0.0-rc.1") }),
-	);
-	const downloads: string[] = [];
-	const assetRequests: string[] = [];
-	page.on("download", (download) => downloads.push(download.url()));
-	page.on("request", (request) => {
-		if (request.url().includes("/releases/download/"))
-			assetRequests.push(request.url());
-	});
-	await page.goto("/");
-	await expect(page.locator(".hero .pre-release-download")).toHaveAttribute(
-		"href",
-		/\/download\/v9\.0\.0-rc\.1\/solidcraft-9\.0\.0-rc\.1-windows-x64\.msi$/,
-	);
-	await page.waitForTimeout(500);
-	expect(assetRequests).toEqual([]);
-	expect(downloads).toEqual([]);
-});
-
-test("early access button goes to the list when the list can't load, and hides with none", async ({
-	page,
-}) => {
-	await page.route(releaseListEndpoint, (route) =>
-		route.fulfill({ status: 500 }),
-	);
-	await page.goto("/");
-	await expect(page.locator(".hero .pre-release-download")).toHaveAttribute(
-		"href",
-		site.rcDownloads,
-	);
-	await page.unroute(releaseListEndpoint);
-	await page.route(releaseListEndpoint, (route) => route.fulfill({ json: [] }));
-	await page.reload();
-	await expect(page.locator(".hero .pre-release-download")).toHaveCount(0);
-});
-
 for (const system of systems) {
 	test(`home button is a plain link to the installer and clicking it stays on the page: ${system.name}`, async ({
 		page,
@@ -532,7 +481,7 @@ for (const system of systems) {
 	});
 }
 
-test("home button goes to /download/ when the system is unknown", async ({
+test("phones lead with the browser app and link desktop downloads to /download/", async ({
 	page,
 }) => {
 	await spoof(
@@ -544,8 +493,13 @@ test("home button goes to /download/ when the system is unknown", async ({
 	await page.goto("/");
 	await expect(page.locator(".hero .actions a.button.primary")).toHaveAttribute(
 		"href",
-		"/download/",
+		site.app,
 	);
+	await expect(
+		page
+			.locator(".hero .actions")
+			.getByRole("link", { name: "Download for desktop" }),
+	).toHaveAttribute("href", "/download/");
 });
 
 for (const path of ["/", "/download/"]) {
