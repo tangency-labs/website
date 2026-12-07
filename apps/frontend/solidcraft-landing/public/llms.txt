@@ -20,7 +20,7 @@ SolidCore is the geometry kernel SolidCraft runs on, also developed as its own p
 
 - [SolidCraft](https://solidcraft.io/): Project overview.
 - [Features](https://solidcraft.io/features/): Modeling tools and workflows.
-- [Downloads](https://solidcraft.io/download/): Desktop packages for Windows, macOS, Linux, and FreeBSD.
+- [Downloads](https://solidcraft.io/download/): Desktop packages for Windows, macOS, and Linux.
 - [Browser app](https://app.solidcraft.io/): Stable entry point for using SolidCraft in a browser.
 - [MCP and AI agents](https://solidcraft.io/mcp/): Overview of local agent workflows, setup, and permissions.
 - [Developers](https://solidcraft.io/developers/): Source code, building from source, contributing, scripting, plugins, and the SolidCore kernel.
