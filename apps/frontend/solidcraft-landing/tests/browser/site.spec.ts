@@ -11,6 +11,7 @@ import {
 	githubRelease,
 	mockDownloadAssets,
 	packageCount,
+	snapshotKinds,
 } from "./release-fixture";
 
 test.beforeEach(async ({ page }) => {
@@ -544,21 +545,26 @@ test("download page lists every platform's packages as direct links", async ({
 		await expect(
 			page.locator(".package-platform", { hasText: platform }).first(),
 		).toBeVisible();
-	for (const kind of [
-		"App only, no installer",
-		"Installer (recommended)",
-		"Portable ZIP",
-		"Disk image",
-		"AppImage",
-		"DEB",
-		"RPM",
-		"Flatpak",
-		"TAR archive",
-		"CLI ZIP",
-	])
-		await expect(
-			page.locator(".package h3", { hasText: kind }).first(),
-		).toBeVisible();
+	// Every platform keeps its core packages, CLI included.
+	for (const [platform, kinds] of [
+		["Windows", ["Installer (recommended)", "Portable ZIP", "CLI ZIP"]],
+		["macOS", ["Disk image", "CLI ZIP"]],
+		["Linux", ["AppImage", "DEB", "RPM", "Flatpak", "TAR archive"]],
+		["FreeBSD", ["TAR archive"]],
+	] as const)
+		for (const kind of kinds)
+			await expect(
+				page
+					.locator(".package", {
+						has: page.locator(".package-platform", { hasText: platform }),
+					})
+					.locator("h3", { hasText: kind })
+					.first(),
+			).toBeVisible();
+	// The bare Windows app (no installer) is listed exactly when the release ships it.
+	await expect(
+		page.locator(".package h3", { hasText: "App only, no installer" }),
+	).toHaveCount(snapshotKinds("Windows", "x64").has("EXE installer") ? 1 : 0);
 	for (const link of await page.locator(".package a.button").all())
 		await expect(link).toHaveAttribute(
 			"href",
@@ -566,11 +572,19 @@ test("download page lists every platform's packages as direct links", async ({
 				`^https://github\\.com/tangency-labs/solidcraft/releases/download/${fallbackTagRe}/`,
 			),
 		);
-	// Windows x64 order: installer, portable zip, then the bare app.
+	// Windows x64 order: installer, portable zip, then the bare app when the
+	// release ships one, then the CLI.
 	const winKinds = page.locator(".package", { hasText: "x64" }).locator("h3");
-	await expect(winKinds.nth(0)).toHaveText("Installer (recommended)");
-	await expect(winKinds.nth(1)).toHaveText("Portable ZIP");
-	await expect(winKinds.nth(2)).toHaveText("App only, no installer");
+	const winOrder = [
+		"Installer (recommended)",
+		"Portable ZIP",
+		...(snapshotKinds("Windows", "x64").has("EXE installer")
+			? ["App only, no installer"]
+			: []),
+		"CLI ZIP",
+	];
+	for (const [index, kind] of winOrder.entries())
+		await expect(winKinds.nth(index)).toHaveText(kind);
 	await expect(page.locator("[data-release-tag]")).toHaveText(fallbackTag);
 	await expect(
 		page.locator("a[data-release-checksums]").first(),

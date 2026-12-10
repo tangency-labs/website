@@ -119,6 +119,33 @@ test("platform mapping distinguishes architecture, CLI, and non-user artifacts",
 			?.architecture,
 		"ARM64",
 	);
+	// 0.58+: per-CPU macOS disk images and CLI ZIPs beside the Universal image.
+	assert.deepEqual(
+		classifyArtifact("solidcraft-0.60.0-macos-aarch64.dmg", "0.60.0"),
+		{
+			platform: "macOS",
+			architecture: "ARM64",
+			kind: "Disk image",
+			cli: "unknown",
+		},
+	);
+	assert.deepEqual(
+		classifyArtifact("solidcraft-0.60.0-macos-x86_64.dmg", "0.60.0"),
+		{
+			platform: "macOS",
+			architecture: "x64",
+			kind: "Disk image",
+			cli: "unknown",
+		},
+	);
+	assert.deepEqual(
+		classifyArtifact("solidcraft-cli-0.60.0-macos-aarch64.zip", "0.60.0"),
+		{ platform: "macOS", architecture: "ARM64", kind: "CLI ZIP", cli: "yes" },
+	);
+	assert.deepEqual(
+		classifyArtifact("solidcraft-cli-0.60.0-macos-x86_64.zip", "0.60.0"),
+		{ platform: "macOS", architecture: "x64", kind: "CLI ZIP", cli: "yes" },
+	);
 	for (const name of [
 		"solidcraft-web-0.12.0.zip",
 		"solidcraft-linux-x86_64.AppImage",
