@@ -40,6 +40,22 @@ export function classifyArtifact(
 			kind: "CLI ZIP",
 			cli: "yes",
 		};
+	// Since 0.58 macOS also ships per-CPU disk images beside the Universal one,
+	// and the CLI ships per CPU only (no Universal CLI ZIP).
+	for (const [upstream, architecture] of [
+		["x86_64", "x64"],
+		["aarch64", "ARM64"],
+	] as const) {
+		if (name === `solidcraft-${version}-macos-${upstream}.dmg`)
+			return {
+				platform: "macOS",
+				architecture,
+				kind: "Disk image",
+				cli: "unknown",
+			};
+		if (name === `solidcraft-cli-${version}-macos-${upstream}.zip`)
+			return { platform: "macOS", architecture, kind: "CLI ZIP", cli: "yes" };
+	}
 	for (const [upstream, architecture] of [
 		["x64", "x64"],
 		["arm64", "ARM64"],

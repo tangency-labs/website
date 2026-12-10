@@ -9,6 +9,18 @@ const snapshot = snapshotSchema.parse(
 export const fallbackTag = snapshot.tag;
 export const fallbackVersion = fallbackTag.slice(1);
 export const packageCount = snapshot.artifacts.length;
+// Package kinds the snapshot offers per platform; a kind a release stops
+// shipping (the bare Windows .exe after 0.57) must then be absent, not shown.
+export const snapshotKinds = (platform?: string, architecture?: string) =>
+	new Set(
+		snapshot.artifacts
+			.filter(
+				(a) =>
+					(!platform || a.platform === platform) &&
+					(!architecture || a.architecture === architecture),
+			)
+			.map((a) => a.kind),
+	);
 const [major, minor, patch] = fallbackVersion.split(".").map(Number);
 export const newerVersion = `${major}.${minor}.${patch + 2}`;
 export const newerTag = `v${newerVersion}`;
