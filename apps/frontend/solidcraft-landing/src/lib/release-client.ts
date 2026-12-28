@@ -1,6 +1,7 @@
 import { createStore } from "zustand/vanilla";
 import snapshot from "../data/releases.json";
 import { normalizeRelease } from "./normalize-release";
+import { isOlderTag } from "./release-candidate";
 import { type Release, snapshotSchema } from "./releases";
 
 export const releaseEndpoint =
@@ -74,7 +75,10 @@ export function startReleaseUpdates() {
 		started = true;
 		try {
 			const cached = readCachedRelease(localStorage.getItem(releaseCacheKey));
-			if (cached) {
+			// A page built since the visitor's last visit knows a newer release than
+			// the saved one, which must not come back while GitHub refuses to answer.
+			const built = releaseStore.getState().release;
+			if (cached && !isOlderTag(cached.tag, built.tag)) {
 				releaseStore.setState({
 					release: cached,
 					ready: Date.now() - Date.parse(cached.observedAt) < releaseCacheTTL,

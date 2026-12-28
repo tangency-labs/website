@@ -9,7 +9,10 @@ import {
 	classifyArtifact,
 	normalizeRelease,
 } from "../src/lib/normalize-release.ts";
-import { pickReleaseCandidate } from "../src/lib/release-candidate.ts";
+import {
+	isOlderTag,
+	pickReleaseCandidate,
+} from "../src/lib/release-candidate.ts";
 import {
 	filterArtifacts,
 	formatBytes,
@@ -311,6 +314,14 @@ test("live normalization skips new package roles, allows missing checksum files,
 			true,
 		),
 	);
+});
+
+test("release tags compare by number, not by text", () => {
+	assert.equal(isOlderTag("v0.64.0", "v0.75.0"), true);
+	assert.equal(isOlderTag("v0.9.0", "v0.10.0"), true);
+	assert.equal(isOlderTag("v0.75.0", "v0.75.0"), false);
+	assert.equal(isOlderTag("v0.75.1", "v0.75.0"), false);
+	assert.equal(isOlderTag("nightly", "v0.75.0"), false);
 });
 
 test("the release candidate list picks the newest rc that is newer than stable", () => {
