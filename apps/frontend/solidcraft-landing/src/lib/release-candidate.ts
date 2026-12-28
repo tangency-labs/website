@@ -42,6 +42,12 @@ function compareTags(a: number[], b: number[]) {
 	return 0;
 }
 
+// Whether the release tag `a` is older than `b`. A tag of another form is not compared.
+export function isOlderTag(a: string, b: string): boolean {
+	const [left, right] = [versionParts(a), versionParts(b)];
+	return !!left && !!right && compareTags(left, right) < 0;
+}
+
 // The newest published release candidate, only while it is newer than the stable release.
 export function pickReleaseCandidate(
 	releases: GithubRelease[],

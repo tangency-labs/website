@@ -102,6 +102,46 @@ test("rate limits and invalid release data retain usable saved packages", async 
 	);
 });
 
+test("an old saved release does not replace the newer one the page was built with", async ({
+	page,
+}) => {
+	await page.route(endpoint, (route) =>
+		route.fulfill({ json: githubRelease(fallbackTag) }),
+	);
+	await page.goto("/download/");
+	await expect(page.locator("[data-release-status]")).toContainText(
+		"from GitHub",
+	);
+	// The visitor was last here at 0.1.0, and GitHub refuses to answer now.
+	await page.evaluate(
+		([key, tag]) => {
+			const saved = (localStorage.getItem(key) ?? "")
+				.replaceAll(tag.slice(1), "0.1.0")
+				.replace(
+					/"observedAt":"[^"]+"/,
+					`"observedAt":"${new Date(Date.now() - 864e5).toISOString()}"`,
+				);
+			localStorage.setItem(key, saved);
+		},
+		[cacheKey, fallbackTag],
+	);
+	await page.route(endpoint, (route) =>
+		route.fulfill({
+			status: 403,
+			json: { message: "API rate limit exceeded" },
+		}),
+	);
+	await page.reload();
+	await expect(page.locator("[data-release-status]")).toContainText(
+		"GitHub could not be reached",
+	);
+	await expect(page.locator("[data-release-tag]")).toHaveText(fallbackTag);
+	await expect(page.locator(".package a").first()).toHaveAttribute(
+		"href",
+		new RegExp(`/releases/download/${fallbackTagRe}/`),
+	);
+});
+
 test("expired or corrupted cache refreshes and optional checksums stay truthful", async ({
 	page,
 }) => {
