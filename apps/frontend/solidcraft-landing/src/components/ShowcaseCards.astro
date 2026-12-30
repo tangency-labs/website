@@ -1,66 +1,107 @@
 ---
-import { site } from "../data/site";
+import { openModel, workshop } from "../data/launch";
+import { models } from "../data/studio";
+import { studyPaths } from "../data/study-paths";
 import Icon from "./Icon.astro";
 
-const model = (path: string) => `${site.workshop}model/${path}`;
-const cards = [
-	{
-		href: model("ahmad/car-suspension"),
-		image: "/media/workshop-car-suspension.jpg",
-		alt: "A double-wishbone front suspension with coil springs, brake discs, and steering rack",
-		title: "Car suspension",
-		text: "A double-wishbone front suspension with steering and brakes.",
-		byline: "By Ahmad · CC0",
-		external: true,
-	},
-	{
-		href: model("ahmad/radial-engine"),
-		image: "/media/workshop-radial-engine.jpg",
-		alt: "A seven-cylinder radial engine assembly with pushrods and reduction gearing",
-		title: "Radial engine",
-		text: "A seven-cylinder radial engine assembly.",
-		byline: "By Ahmad · CC0",
-		external: true,
-	},
-	{
-		href: model("madhav-sonkusare/saturn-v-f-1-engine-exterior-cad-assembly"),
-		image: "/media/workshop-f1-engine.jpg",
-		alt: "A rendered model of the F-1 rocket engine with its nozzle extension, turbopump, and exhaust manifold",
-		title: "Saturn V F-1 engine",
-		text: "An exterior model of the F-1 rocket engine, built as an assembly.",
-		byline: "By Madhav Sonkusare · CC BY 4.0",
-		external: true,
-	},
-	{
-		href: "/showcase/selene/",
-		image: "/media/rover-poster.jpg",
-		alt: "The SELENE scientific rover assembly in the SolidCraft editor",
-		title: "SELENE rover",
-		text: "A rover assembly modeled by an AI agent through SolidCraft’s MCP server.",
-		byline: "By 0xlillith",
-		external: false,
-	},
-];
+interface Props {
+	preview?: boolean;
+}
+const { preview = false } = Astro.props;
 ---
 
-<div class="showcase-grid">
-	{cards.map((card) => (
-		<a class="showcase-card" href={card.href}>
-			<img
-				alt={card.alt}
-				height="900"
-				loading="lazy"
-				src={card.image}
-				width="1600"
-			>
-			<div class="card-meta">
-				<div>
-					<p class="byline">{card.byline}</p>
-					<h3>{card.title}</h3>
-					<p>{card.text}</p>
+<div class:list={["catalogue", { preview }]}>
+	{(preview ? models.slice(0, 4) : models).map((model) =>
+		preview ? (
+			<a class="study-teaser" href={studyPaths[model.id]}>
+				<img
+					alt={model.alt}
+					height="900"
+					loading="lazy"
+					src={`/studio/${model.id}.webp`}
+					width="1440"
+				/>
+				<h3>
+					{model.title}
+					<Icon size={19} />
+				</h3>
+			</a>
+		) : (
+			<article class="study" id={model.id}>
+				<div class="study-player">
+					<video
+						aria-label={model.alt}
+						controls
+						height="900"
+						loop
+						muted
+						playsinline
+						poster={`/studio/${model.id}.webp`}
+						preload="none"
+						width="1440"
+					>
+						<source src={`/studio/${model.id}.mp4`} type="video/mp4" />
+					</video>
+					<button aria-label={`Play ${model.title}`} hidden type="button">
+						<svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16">
+							<path d="M3 1l11 7-11 7z" fill="currentColor" />
+						</svg>
+						Play study
+					</button>
 				</div>
-				<Icon name={card.external ? "external" : "arrow"} />
-			</div>
-		</a>
-	))}
+				<div class="study-copy">
+					<p class="study-meta">
+						{model.joints ? `${model.joints} joints` : "Engine study"}{" "}
+						<span aria-hidden="true">/</span> {model.study}
+					</p>
+					<h2>
+						<a class="study-title" href={studyPaths[model.id]}>
+							{model.title} <Icon size={17} />
+						</a>
+					</h2>
+					<p>{model.text}</p>
+					<div class="model-actions">
+						{model.id === "gimbal" && (
+							<a class="text-link" href={openModel("gimbal")}>
+								Open in browser <Icon name="external" size={16} />
+							</a>
+						)}
+						<a
+							class="text-link"
+							download
+							href={`/studio/${model.id}.${model.id === "v12" ? "mp4" : "sc"}`}
+						>
+							<Icon name="download" size={18} />
+							{model.id === "v12"
+								? "Download video"
+								: `Download ${model.id}.sc`}
+						</a>
+						{workshop[model.id] && (
+							<a class="text-link" href={workshop[model.id]}>
+								Workshop <Icon name="external" size={16} />
+							</a>
+						)}
+					</div>
+				</div>
+			</article>
+		),
+	)}
 </div>
+
+<script>
+for (const player of document.querySelectorAll(".study-player")) {
+	const video = player.querySelector("video");
+	const play = player.querySelector("button");
+	if (!video || !play) continue;
+	video.controls = false;
+	play.hidden = false;
+	play.addEventListener("click", () => {
+		play.hidden = true;
+		video.controls = true;
+		video.focus({ preventScroll: true });
+		video.play().catch(() => {
+			video.controls = true;
+		});
+	});
+}
+</script>

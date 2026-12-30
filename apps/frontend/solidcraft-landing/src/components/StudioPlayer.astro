@@ -1,0 +1,119 @@
+---
+import { demos } from "../data/studio";
+import Icon from "./Icon.astro";
+
+const first = demos[0];
+---
+
+<figure class="exhibit" data-studio>
+	<video
+		aria-label={first.alt}
+		autoplay
+		controls
+		height="900"
+		loop
+		muted
+		playsinline
+		poster={`/studio/${first.id}.webp`}
+		preload="metadata"
+		width="1440"
+	>
+		<source src={`/studio/${first.id}.mp4`} type="video/mp4">
+	</video>
+	<figcaption>
+		<button
+			aria-label="Pause animation"
+			class="transport"
+			data-toggle
+			hidden
+			type="button"
+		>
+			<svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16">
+				<path class="pause" d="M3 1h3v14H3zm7 0h3v14h-3z" />
+				<path class="play" d="M3 1l11 7-11 7z" />
+			</svg>
+		</button>
+		<a aria-live="polite" data-title href="#fork"
+			><span>Watch an AI agent build it</span><Icon size={16} /></a
+		>
+		<div class="transport-buttons" hidden>
+			<button aria-label="Previous demo" class="transport back" type="button">
+				<Icon size={18} />
+			</button>
+			<button aria-label="Next demo" class="transport next" type="button">
+				<Icon size={18} />
+			</button>
+		</div>
+	</figcaption>
+</figure>
+<script>
+import { demos } from "../data/studio";
+import { studyPaths } from "../data/study-paths";
+
+const root = document.querySelector<HTMLElement>("[data-studio]");
+function initialize(root: HTMLElement) {
+	const video = root.querySelector("video");
+	const title = root.querySelector<HTMLAnchorElement>("[data-title]");
+	const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]");
+	const buttons = root.querySelector<HTMLElement>(".transport-buttons");
+	const label = title?.querySelector("span");
+	const source = video?.querySelector("source");
+	if (!video || !title || !toggle || !buttons || !label || !source) return;
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+	let paused = reduce.matches;
+	let visible = true;
+	let index = 0;
+	const sync = () => {
+		if (paused || !visible || document.hidden) video.pause();
+		else
+			video.play().catch(() => {
+				if (video.paused) showState();
+			});
+	};
+	const showState = () => {
+		toggle.setAttribute(
+			"aria-label",
+			video.paused ? "Play animation" : "Pause animation",
+		);
+		toggle.classList.toggle("is-paused", video.paused);
+	};
+	video.controls = false;
+	video.autoplay = !paused;
+	toggle.hidden = false;
+	buttons.hidden = false;
+	video.addEventListener("play", showState);
+	video.addEventListener("pause", showState);
+	toggle.addEventListener("click", () => {
+		paused = !video.paused;
+		sync();
+	});
+	const change = (step: number) => {
+		index = (index + step + demos.length) % demos.length;
+		const item = demos[index];
+		video.poster = `/studio/${item.id}.webp`;
+		video.setAttribute("aria-label", item.alt);
+		title.href = item.id === "fork" ? "#fork" : studyPaths[item.id];
+		label.textContent =
+			item.id === "fork" ? "Watch an AI agent build it" : item.title;
+		source.src = `/studio/${item.id}.mp4`;
+		video.autoplay = !paused;
+		video.load();
+		sync();
+	};
+	root.querySelector(".next")?.addEventListener("click", () => change(1));
+	root.querySelector(".back")?.addEventListener("click", () => change(-1));
+	reduce.addEventListener("change", () => {
+		paused = reduce.matches;
+		video.autoplay = !paused;
+		sync();
+	});
+	new IntersectionObserver(([entry]) => {
+		visible = entry.isIntersecting;
+		sync();
+	}).observe(root);
+	document.addEventListener("visibilitychange", sync);
+	sync();
+	showState();
+}
+if (root) initialize(root);
+</script>

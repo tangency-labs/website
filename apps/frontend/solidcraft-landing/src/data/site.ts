@@ -1,3 +1,5 @@
+import { studyPaths } from "./study-paths.ts";
+
 export const site = {
 	name: "SolidCraft",
 	url: "https://solidcraft.io",
@@ -19,6 +21,7 @@ export const site = {
 export const guide = (chapter: string) => `${site.docs}guide/${chapter}.html`;
 export const nav = [
 	{ label: "Features", href: "/features/" },
+	{ label: "Agentic CAD", href: "/agentic-cad/" },
 	{ label: "Showcase", href: "/showcase/" },
 	{ label: "Workshop", href: site.workshop },
 	{ label: "Docs", href: site.docs },
@@ -31,10 +34,12 @@ export const socialNav = [
 export const routes = [
 	"/",
 	"/features/",
+	"/agentic-cad/",
 	"/mcp/",
 	"/solidcore/",
 	"/download/",
 	"/showcase/",
+	...Object.values(studyPaths),
 	"/showcase/pi-enclosure/",
 	"/showcase/selene/",
 	"/docs/",

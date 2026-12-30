@@ -1,0 +1,112 @@
+---
+import Icon from "../../components/Icon.astro";
+import { openModel, workshop } from "../../data/launch";
+import { notes } from "../../data/studies";
+import { demos } from "../../data/studio";
+import { studyPaths } from "../../data/study-paths";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+	return demos.map((model) => ({
+		params: { study: studyPaths[model.id].split("/")[2] },
+		props: { model },
+	}));
+}
+
+interface Props {
+	model: (typeof demos)[number];
+}
+const { model } = Astro.props;
+const id = model.id;
+const note = notes[id];
+const next = demos.find((item) => item.id === note.next);
+const file = id === "v12" ? "v12.mp4" : `${id}.sc`;
+const film = id === "fork" ? "build" : id;
+---
+
+<BaseLayout
+	description={note.summary}
+	title={`${model.title} · ${id === "v12" ? "CAD animation" : "CAD model"} · SolidCraft`}
+>
+	<section class="container page-intro topic-intro travel-grid">
+		<div>
+			<p class="breadcrumb">
+				<a href="/showcase/">Showcase</a>
+				/ {id === "fork" ? "Parametric modeling" : "Motion studies"}
+			</p>
+			<h1>{model.title}</h1>
+			<p class="lead">
+				{id === "fork"
+					? "Follow the build from the first sketch to a finished part. Open the design to explore the feature history."
+					: model.text}
+			</p>
+			<div class="model-actions">
+				<a class="button primary" download href={`/studio/${file}`}
+					><Icon name="download" size={18} />
+					{id === "v12" ? "Download video" : "Download .sc"}</a
+				>
+				{(id === "fork" || id === "gimbal") && (
+					<a class="text-link" href={openModel(id)}>
+						Open in browser <Icon name="external" size={16} />
+					</a>
+				)}
+				{workshop[id] && (
+					<a class="text-link" href={workshop[id]}>
+						Workshop <Icon name="external" size={16} />
+					</a>
+				)}
+			</div>
+		</div>
+		<figure class="example-film">
+			<video
+				aria-label={id === "fork"
+					? "Replay of an agent building the part in SolidCraft"
+					: model.alt}
+				controls
+				height="900"
+				loop
+				muted
+				playsinline
+				poster={`/studio/${film}.webp`}
+				preload="metadata"
+				width="1440"
+			>
+				<source src={`/studio/${film}.mp4`} type="video/mp4">
+			</video>
+			<figcaption>
+				By bherbruck ·
+				{id === "v12" ? (
+					"Motion study"
+				) : (
+					<>
+						<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>{" "}
+						· SolidCraft 0.78 or later
+					</>
+				)}
+			</figcaption>
+		</figure>
+	</section>
+	<section class="section section-alt">
+		<div class="container story-grid">
+			<div>
+				<p class="kicker">{id === "fork" ? "Agentic CAD" : model.study}</p>
+				<h2>{note.focus}</h2>
+				<p>{note.build}</p>
+			</div>
+			<div class="prose">
+				<p>{note.tryIt}</p>
+				<p class="small">{note.limit}</p>
+				<div class="model-actions">
+					<a class="text-link" href="/agentic-cad/"
+						>Build with an AI agent <Icon size={16} /></a
+					>
+					{next && (
+						<a class="text-link" href={studyPaths[note.next]}>
+							{next.title} <Icon size={16} />
+						</a>
+					)}
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

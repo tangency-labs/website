@@ -9,7 +9,7 @@ import { guide, site } from "../data/site";
 				<img alt="" height="34" src="/brand/solidcraft.svg" width="34">
 				SolidCraft
 			</a>
-			<p>Parametric CAD for<br>mechanical design.</p>
+			<p>Open-source CAD for<br>mechanical design.</p>
 			<span class="mono small">© Tangency Labs</span>
 			{Astro.url.pathname === "/" && (
 				<a class="ci-credit" href="https://www.blacksmith.sh/">
@@ -35,11 +35,13 @@ import { guide, site } from "../data/site";
 			<h2>Learn</h2>
 			<a href={site.docs}>Documentation</a>
 			<a href={guide("getting-started")}>Getting started</a>
+			<a href="/agentic-cad/">Agentic CAD</a>
 			<a href="/mcp/">AI assistants</a>
 			<a href={site.discordInvite}>Discord</a>
 		</div>
 		<div>
 			<h2>Project</h2>
+			<a href="/#open-source">Open-source CAD</a>
 			<a href="/developers/">Developers & contributing</a>
 			<a href={`${site.repo}/issues`}>Issues & feedback</a>
 			<a href={`${site.docs}code-signing-policy.html`}>Code signing policy</a>

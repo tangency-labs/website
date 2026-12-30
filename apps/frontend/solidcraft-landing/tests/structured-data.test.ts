@@ -13,6 +13,12 @@ test("home JSON-LD describes organization, application and website", () => {
 	assert.match(byType.Organization.logo, /^https:\/\/solidcraft\.io\/brand\//);
 	assert.equal(byType.SoftwareApplication.softwareVersion, "1.2.3");
 	assert.equal(byType.SoftwareApplication.offers.price, "0");
+	assert.equal(byType.SoftwareApplication.isAccessibleForFree, true);
+	assert.equal(byType.SoftwareApplication.license.length, 2);
+	assert.match(byType.SoftwareApplication.description, /open-source CAD/);
+	assert.ok(
+		byType.SoftwareApplication.featureList.includes("Agentic CAD with MCP"),
+	);
 	assert.equal(
 		byType.SoftwareApplication.applicationCategory,
 		"DesignApplication",

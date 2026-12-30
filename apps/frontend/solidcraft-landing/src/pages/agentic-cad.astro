@@ -1,0 +1,133 @@
+---
+import BuildPlayer from "../components/BuildPlayer.astro";
+import Icon from "../components/Icon.astro";
+import Prompt from "../components/Prompt.astro";
+import { guide } from "../data/site";
+import { studyPaths } from "../data/study-paths";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	description="Use Codex, Claude Code or a local model with SolidCraft. Watch an AI agent turn a sketch into an editable 3D part and learn how to guide the next edit."
+	title="Agentic CAD with SolidCraft · AI agents for parametric 3D design"
+>
+	<section class="container page-intro travel-grid topic-intro">
+		<div>
+			<p class="kicker">SolidCraft Assistant</p>
+			<h1>Agentic CAD for mechanical design</h1>
+			<Prompt />
+			<p class="lead">
+				Ask an AI agent to build a part in plain language. It can draw sketches,
+				create features and check its work in SolidCraft. You can edit the
+				result at any step.
+			</p>
+			<div class="actions">
+				<a class="button primary" href="#connect"
+					>Connect an agent <Icon size={16} /></a
+				>
+				<a class="text-link" href="#try">Try the model</a>
+			</div>
+		</div>
+		<div>
+			<BuildPlayer />
+			<p class="film-note">
+				A sped-up replay of the modeling commands in SolidCraft.
+			</p>
+		</div>
+	</section>
+	<section class="section section-alt" id="try">
+		<div class="container story-grid">
+			<div>
+				<p class="kicker">Try it yourself</p>
+				<h2>Pick up where the agent left off</h2>
+				<p>
+					Open the part from the video. Select a pocket, attach it to the
+					Assistant and ask for a change.
+				</p>
+				<div class="actions">
+					<a class="text-link" download href="/studio/fork.sc"
+						><Icon name="download" size={18} />
+						Download the part</a
+					>
+					<a class="text-link" href={studyPaths.fork}
+						>Inspect the model <Icon size={16} /></a
+					>
+				</div>
+			</div>
+			<div class="agent-example">
+				<h3 class="kicker">Follow-up prompt</h3>
+				<blockquote>“Make these pockets shallower.”</blockquote>
+				<p class="small muted">
+					Check the change in the timeline. Adjust the cut by hand or ask the
+					agent for another revision.
+				</p>
+			</div>
+		</div>
+	</section>
+	<section class="container section" id="connect">
+		<p class="kicker">Setup</p>
+		<h2>Choose how to connect an AI agent</h2>
+		<div class="agent-options">
+			<div>
+				<h3>Codex or Claude Code</h3>
+				<p>
+					Install the agent’s ACP adapter, then choose the agent in the desktop
+					Assistant. Attach a selection or the current view to show it where to
+					work.
+				</p>
+				<a class="text-link" href={guide("agent-chat")}
+					>Set up agent chat <Icon name="external" size={16} /></a
+				>
+			</div>
+			<div>
+				<h3>A local model</h3>
+				<p>
+					Run a compatible model in Ollama or LM Studio. Add its endpoint in
+					Assistant preferences and choose a model that supports tool calls.
+				</p>
+				<a class="text-link" href={guide("agent-chat")}
+					>Connect a model <Icon name="external" size={16} /></a
+				>
+			</div>
+			<div>
+				<h3>An external MCP client</h3>
+				<p>
+					Connect a terminal or IDE through SolidCraft’s Model Context Protocol
+					server. Watch changes in the desktop window or run a headless session.
+				</p>
+				<a class="text-link" href="/mcp/"
+					>Set up the CAD MCP server <Icon size={16} /></a
+				>
+			</div>
+		</div>
+		<p class="small muted model-note">
+			SolidCraft is free and open source. An external agent or hosted model may
+			charge for usage and receive design data. Review its settings before
+			sharing a project.
+		</p>
+	</section>
+	<section class="section section-alt">
+		<div class="container story-grid">
+			<img
+				alt="SELENE rover assembly in SolidCraft"
+				class="image-frame"
+				height="1080"
+				loading="lazy"
+				src="/media/rover-poster.jpg"
+				width="1920"
+			>
+			<div>
+				<p class="kicker">Built through MCP</p>
+				<h2>Explore all 3,323 steps of SELENE</h2>
+				<p>
+					0xlillith’s rover takes the same idea from one part to an assembly.
+					Follow the chassis, wheels and camera turret through the feature
+					history.
+				</p>
+				<a class="text-link" href="/showcase/selene/"
+					>Watch the rover take shape <Icon size={16} /></a
+				>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

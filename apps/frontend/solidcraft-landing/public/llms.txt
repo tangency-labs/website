@@ -8,6 +8,10 @@ SolidCore is the geometry kernel SolidCraft runs on, also developed as its own p
 
 ## Documentation
 
+- [Agentic CAD](https://solidcraft.io/agentic-cad/): See an AI agent build a part and learn how to edit its sketches and features.
+- [Agent chat](https://docs.solidcraft.io/guide/agent-chat.html): Connect an agent or a local model to the desktop Assistant.
+- [Open-source CAD](https://solidcraft.io/#open-source): SolidCraft source, licensing and build resources.
+
 - [SolidCraft documentation](https://docs.solidcraft.io/): User guides, installation instructions, and developer documentation.
 - [Getting started](https://docs.solidcraft.io/guide/getting-started.html): Installation and first steps.
 - [Sketching](https://docs.solidcraft.io/guide/sketching.html): Sketches and constraints.

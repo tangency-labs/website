@@ -23,6 +23,8 @@ test("a new GitHub release updates packages, metadata, CTA and other pages witho
 	let requests = 0;
 	await page.addInitScript(() => {
 		Object.defineProperty(navigator, "platform", { get: () => "MacIntel" });
+		// This fixture represents a desktop Mac even when Chromium runs on a touchscreen PC.
+		Object.defineProperty(navigator, "maxTouchPoints", { get: () => 0 });
 		Object.defineProperty(navigator, "userAgent", {
 			get: () => "Mozilla/5.0 Macintosh",
 		});

@@ -193,6 +193,213 @@
 			"license": "SolidCraft Brand Licence (LICENSE-BRAND)",
 			"creator": "SolidCraft contributors",
 			"transformation": "title removed; fills removed except point markers; all strokes and markers recoloured to #609eec for a single-colour icon"
+		},
+		{
+			"path": "/studio/aster.mp4",
+			"bytes": 2053375,
+			"sha256": "0cb3d60cfdd9cca28495a2947b18f00fd7c0dadf3ece560bc4badca6675bbcaf",
+			"source": "Original SolidCraft 0.78 model – aster.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/aster.sc",
+			"bytes": 1439753,
+			"sha256": "d395af717af7e6d6204adcc397355704631814208768ab1a081357b283312208",
+			"source": "Original SolidCraft 0.78 model – aster.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "Original editable assembly with cached geometry and motion study"
+		},
+		{
+			"path": "/studio/aster.webp",
+			"bytes": 54860,
+			"sha256": "27d4def413bda098c0671e91ea951dca9192d8c1381ef48338eaa354ab8b23e4",
+			"source": "Original SolidCraft 0.78 model – aster.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
+		},
+		{
+			"path": "/studio/build.mp4",
+			"bytes": 6304766,
+			"sha256": "13687541e85fb474a6949a702b66ddf8f22f89e17e7a4b9c18eefe7b6f941542",
+			"source": "Original SolidCraft 0.78 model – fork.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture with the default dark theme at 30 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/build.webp",
+			"bytes": 96308,
+			"sha256": "73ff518fa58226813f21a4ae441b83740dc145877db4cb8e503a5f0676a44f23",
+			"source": "Original SolidCraft 0.78 model – fork.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster with the default dark theme in WebP"
+		},
+		{
+			"path": "/studio/coilover.webp",
+			"bytes": 34588,
+			"sha256": "fcd62b624142767f9b16668b48971d98c3394b91a5b0c342deb2877448dddf26",
+			"source": "https://workshop.solidcraft.io/model/bherbruck/coilover",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
+		},
+		{
+			"path": "/studio/fork.mp4",
+			"bytes": 2079312,
+			"sha256": "e3ded48862ca6aca6cd603778115771fccd09d88a99e71c4a46f23cfd335c8e5",
+			"source": "Original SolidCraft 0.78 model – fork.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture with the default dark theme at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/fork.sc",
+			"bytes": 693871,
+			"sha256": "f816ece4786e74c7f825a1b927abc9878055e528abee58177bee82869e378932",
+			"source": "Original SolidCraft 0.78 model – fork.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "Editable parametric fork crown with cached geometry"
+		},
+		{
+			"path": "/studio/fork.webp",
+			"bytes": 119234,
+			"sha256": "efa8fd41035d5ba7d207152c7bc49e3c642b15abb34f98cd81a3259424ff7952",
+			"source": "Original SolidCraft 0.78 model – fork.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster with the default dark theme in WebP"
+		},
+		{
+			"path": "/studio/gimbal.mp4",
+			"bytes": 1572904,
+			"sha256": "f5dbeec8faea49494484e962fddc90f31178b0a042998d6bc6e200ef7632b808",
+			"source": "Original SolidCraft 0.78 model – gimbal.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/gimbal.sc",
+			"bytes": 429605,
+			"sha256": "00e056aeb88cb3876b516dcaddf22f1cf47a2852292a4d4e8b8377a1bdbe07fc",
+			"source": "Original SolidCraft 0.78 model – gimbal.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "Original editable assembly with cached geometry and motion study"
+		},
+		{
+			"path": "/studio/gimbal.webp",
+			"bytes": 43014,
+			"sha256": "66ed067be0e25d9689771815761b862dba72225ac2717e903248ac187b48544a",
+			"source": "Original SolidCraft 0.78 model – gimbal.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
+		},
+		{
+			"path": "/studio/radial.mp4",
+			"bytes": 3371998,
+			"sha256": "f7b0b8ace764b0db791bf512e4156091c2421afb6a8f97a94fbcbdb09c685296",
+			"source": "Original SolidCraft 0.78 model – radial.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/radial.sc",
+			"bytes": 1601731,
+			"sha256": "95ffea9b86bdec59d8a4b60f9b1e9f1914fb5fa6c5b690e3f07588ddeea9aae6",
+			"source": "Original SolidCraft 0.78 model – radial.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "Original editable assembly with cached geometry and motion study"
+		},
+		{
+			"path": "/studio/radial.webp",
+			"bytes": 92788,
+			"sha256": "dfde50991d8e127c94bdc03b1f6cd19100338cc7039b290b53ccd3f965fe792e",
+			"source": "Original SolidCraft 0.78 model – radial.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
+		},
+		{
+			"path": "/studio/suspension.mp4",
+			"bytes": 2629238,
+			"sha256": "53f5132505333916edd31e2b6c1fea251650efceea4925821aaec2e26a1dba44",
+			"source": "Original SolidCraft 0.78 model – suspension.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/suspension.sc",
+			"bytes": 1950667,
+			"sha256": "35c296b834e87192ddd080892bf9246254348077e9ef4a082b219a602eca21a6",
+			"source": "Original SolidCraft 0.78 model – suspension.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "Original editable assembly with cached geometry and motion study"
+		},
+		{
+			"path": "/studio/suspension.webp",
+			"bytes": 63010,
+			"sha256": "cb38b95570603b4c521eeba5c53aa09b80db136a6b6cee53c3e9772aabcd7fe4",
+			"source": "Original SolidCraft 0.78 model – suspension.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
+		},
+		{
+			"path": "/studio/v12.mp4",
+			"bytes": 3329715,
+			"sha256": "e4418d8d870f9c56e28d8f49aaaa08c16718664deb7c647bd94f049fed236ad2",
+			"source": "Original V12 assembly from the SolidCraft 0.71 release film, reopened in 0.78",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/v12.webp",
+			"bytes": 88380,
+			"sha256": "71dddd88a60d86256cb58a338c5b2028ce9369cd7ffed88c63b3a8305a7ba220",
+			"source": "Original V12 assembly from the SolidCraft 0.71 release film, reopened in 0.78",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
+		},
+		{
+			"path": "/studio/vector.mp4",
+			"bytes": 2748754,
+			"sha256": "e6bb3d04ae2c161281fd170a23796ec1132c0821a4481dd629a73ec18e8eda02",
+			"source": "Original SolidCraft 0.78 model – vector.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft screen capture at 24 fps, encoded without audio"
+		},
+		{
+			"path": "/studio/vector.sc",
+			"bytes": 4387766,
+			"sha256": "bac5eccfa6c8420b7b7d167655179a22d8dd0c213da5cc5648eaa718799e4ca7",
+			"source": "Original SolidCraft 0.78 model – vector.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "Original editable assembly with cached geometry and motion study"
+		},
+		{
+			"path": "/studio/vector.webp",
+			"bytes": 79468,
+			"sha256": "f5e681d85a9a63da601102d26271a848e0f646ffbc0398b696c88e30779d550e",
+			"source": "Original SolidCraft 0.78 model – vector.sc",
+			"creator": "bherbruck",
+			"license": "CC BY 4.0",
+			"transformation": "SolidCraft viewport poster in WebP"
 		}
 	]
 }

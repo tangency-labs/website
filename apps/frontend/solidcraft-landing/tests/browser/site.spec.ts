@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { routes, site } from "../../src/data/site";
+import { studyPaths } from "../../src/data/study-paths";
 import { releaseListEndpoint } from "../../src/lib/release-candidate";
 import { mockProgress } from "./progress-fixture";
 import {
@@ -308,20 +309,28 @@ test("videos autoplay muted inline with looping and no native controls or third-
 			.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused))
 			.toBe(false);
 	}
-	const parameterVideo = page.getByLabel(
-		"Watch the enclosure height change from 24 to 32 mm",
-		{
-			exact: true,
-		},
-	);
-	await expect(parameterVideo.locator("source")).toHaveAttribute(
+	const hero = page.locator(".exhibit video");
+	await expect(hero.locator("source")).toHaveAttribute(
 		"src",
-		"/media/enclosure-parameter.mp4",
+		"/studio/fork.mp4",
 	);
-	expect(
-		await parameterVideo.evaluate((video: HTMLVideoElement) => video.duration),
-	).toBeCloseTo(9.8, 1);
-	await expect(page.locator("#parameter-change-caption")).toHaveCount(1);
+	await expect(
+		page.locator('video[src*="enclosure"], source[src*="enclosure"]'),
+	).toHaveCount(0);
+	await page.getByRole("button", { name: "Next demo" }).click();
+	await expect(hero.locator("source")).toHaveAttribute(
+		"src",
+		"/studio/suspension.mp4",
+	);
+	await expect(page.locator("[data-title]")).toHaveAttribute(
+		"href",
+		"/showcase/double-wishbone-suspension/",
+	);
+	await page.getByRole("button", { name: "Previous demo" }).click();
+	await expect(hero.locator("source")).toHaveAttribute(
+		"src",
+		"/studio/fork.mp4",
+	);
 	expect(external).toEqual([]);
 });
 
@@ -596,4 +605,113 @@ test("download page lists every platform's packages as direct links", async ({
 		"brew install --cask tangency-labs/tap/solidcraft",
 	);
 	await expect(page.locator("#code-signing")).toContainText("notarized");
+});
+
+test("open source, AI workflows and models are discoverable without JavaScript", async ({
+	browser,
+}) => {
+	const page = await browser.newPage({ javaScriptEnabled: false });
+	try {
+		await page.goto("/");
+		await expect(page).toHaveTitle(/open-source CAD/i);
+		await expect(page.locator("h1")).toContainText("Open-source CAD");
+		await expect(
+			page.locator("#open-source a", { hasText: "Source on GitHub" }),
+		).toHaveAttribute("href", site.repo);
+		await expect(page.locator("#fork blockquote")).toHaveText(
+			"“Make me a motorcycle fork crown.”",
+		);
+		await page
+			.locator("#fork")
+			.getByRole("link", { name: "Explore agentic CAD" })
+			.click();
+		await expect(page).toHaveURL("/agentic-cad/");
+		await expect(page.locator("h1")).toContainText("Agentic CAD");
+		await expect(page.locator('main a[href="/mcp/"]')).toHaveCount(1);
+		await page.goto("/showcase/");
+		for (const path of Object.values(studyPaths)) {
+			await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
+		}
+	} finally {
+		await page.close();
+	}
+});
+
+test("the fork crown build can be scrubbed by keyboard with reduced motion", async ({
+	page,
+}) => {
+	await page.emulateMedia({ reducedMotion: "reduce" });
+	await page.goto("/");
+	const control = page.getByRole("slider", { name: "Build timeline" });
+	await expect(control).toBeVisible();
+	await expect(page.locator("#fork a[download]")).toHaveAttribute(
+		"href",
+		"/studio/fork.sc",
+	);
+	await expect(page.locator("#fork a").first()).toHaveAttribute(
+		"href",
+		/^https:\/\/app\.solidcraft\.io\/\?open=.*workshop\.solidcraft\.io.*fork\.sc$/,
+	);
+	await expect(
+		page.locator("#fork").getByRole("link", { name: "Workshop" }),
+	).toHaveAttribute(
+		"href",
+		"https://workshop.solidcraft.io/model/bherbruck/split-clamp-fork-crown",
+	);
+	await expect(
+		page.getByRole("button", { name: "Play animation" }),
+	).toBeVisible();
+	await control.press("End");
+	await expect(page.locator("#stage")).toHaveText("Finished crown");
+	await control.press("Home");
+	await expect(page.locator("#stage")).toHaveText("Outline");
+	const expand = page.getByRole("button", { name: "Enter full screen" });
+	await expand.click();
+	const close = page.getByRole("button", { name: "Exit full screen" });
+	await expect(close).toBeVisible();
+	await close.click();
+	await expect(expand).toBeVisible();
+});
+test("Showcase has six playable models and retains the original rover", async ({
+	page,
+	request,
+}) => {
+	await page.goto("/showcase/");
+	await expect(page.locator("article.study")).toHaveCount(6);
+	await expect(page.locator('a[href*="/model/ahmad/"]')).toHaveCount(0);
+	for (const [id, slug] of Object.entries({
+		suspension: "double-wishbone-front-suspension",
+		radial: "seven-cylinder-radial-engine",
+		vector: "two-axis-rocket-engine-gimbal",
+		aster: "aster-rocker-bogie-rover",
+	})) {
+		await expect(
+			page.locator(`#${id}`).getByRole("link", { name: "Workshop" }),
+		).toHaveAttribute(
+			"href",
+			`https://workshop.solidcraft.io/model/bherbruck/${slug}`,
+		);
+	}
+	for (const id of ["suspension", "radial", "vector", "aster", "gimbal"]) {
+		const card = page.locator(`#${id}`);
+		const source = `/studio/${id}`;
+		const link = card.locator("a[download]");
+		await expect(link).toHaveAttribute("href", `${source}.sc`);
+		const data = await request.get(`${source}.sc`);
+		expect(data.ok()).toBe(true);
+		expect((await data.body()).subarray(0, 2).toString()).toBe("PK");
+		await expect(card.locator("source")).toHaveAttribute(
+			"src",
+			`${source}.mp4`,
+		);
+		await card.getByRole("button", { name: /Play/ }).click();
+		await expect
+			.poll(() =>
+				card.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime),
+			)
+			.toBeGreaterThan(0);
+		await card.locator("video").evaluate((v: HTMLVideoElement) => v.pause());
+	}
+	await page.locator('a[href="/showcase/selene/"]').click();
+	await expect(page.locator("h1")).toHaveText("SELENE rover");
 });

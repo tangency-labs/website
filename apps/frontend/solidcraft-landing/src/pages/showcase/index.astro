@@ -3,85 +3,95 @@ import ClosingCTA from "../../components/ClosingCTA.astro";
 import Icon from "../../components/Icon.astro";
 import ShowcaseCards from "../../components/ShowcaseCards.astro";
 import { site } from "../../data/site";
+import { coiloverUrl } from "../../data/studio";
+import { studyPaths } from "../../data/study-paths";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-
-const videos = [
-	{
-		src: "/media/workshop-car-suspension.mp4",
-		poster: "/media/workshop-car-suspension.jpg",
-		width: 854,
-		height: 480,
-		label: "Car suspension animation: steering, body roll, and braking",
-		caption: "Car suspension by Ahmad, CC0. Steering, body roll, and braking.",
-		href: `${site.workshop}model/ahmad/car-suspension`,
-	},
-	{
-		src: "/media/workshop-radial-engine.mp4",
-		poster: "/media/workshop-radial-engine.jpg",
-		width: 1080,
-		height: 810,
-		label: "Radial engine animation",
-		caption: "Radial engine by Ahmad, CC0.",
-		href: `${site.workshop}model/ahmad/radial-engine`,
-	},
-];
 ---
 
 <BaseLayout
-	description="Models made in SolidCraft and published on the SolidCraft Workshop: a car suspension, a radial engine, the Saturn V F-1 engine, and the SELENE rover."
-	title="Made with SolidCraft · Example models"
+	description="Download editable SolidCraft assemblies and play their motion studies, from a double-wishbone suspension to a six-wheel rover."
+	title="Showcase · SolidCraft assemblies"
 >
-	<section class="page-intro container">
+	<section class="container page-intro gallery-intro">
+		<p class="kicker">Made in SolidCraft</p>
 		<h1>Showcase</h1>
 		<p class="lead">
-			Models made in SolidCraft by its users. Most are published on the
-			SolidCraft Workshop, where the design files can be downloaded and opened.
+			Play a motion study here, or open the .sc file in SolidCraft 0.78 or later
+			to explore the joints and edit the parts.
 		</p>
-		<a class="text-link" href={site.workshop}>
-			More on the Workshop<Icon name="external" size={18} />
-		</a>
 	</section>
-	<section class="container" style="padding-bottom:56px">
-		<h2 class="sr-only">Models</h2>
+	<div class="container">
 		<ShowcaseCards />
-	</section>
-	<section class="container" style="padding-bottom:56px">
-		<h2>Videos</h2>
-		<div class="showcase-grid" style="margin-top:32px">
-			{videos.map((video) => (
-				<figure class="product-media">
-					<video
-						aria-label={video.label}
-						controls
-						height={video.height}
-						muted
-						playsinline
-						poster={video.poster}
-						preload="none"
-						width={video.width}
+		<p class="small muted model-note">
+			These assemblies demonstrate CAD motion. They have not been tested for
+			manufacture or performance.
+		</p>
+	</div>
+	<section class="section section-alt">
+		<div class="container">
+			<div class="section-heading">
+				<h2>More to explore</h2>
+				<a class="text-link" href={site.workshop}
+					>Workshop<Icon name="external" size={18} /></a
+				>
+			</div>
+			<div class="extras">
+				<a href={studyPaths.fork}
+					><img
+						alt="Machined aluminum fork crown"
+						height="900"
+						loading="lazy"
+						src="/studio/fork.webp"
+						width="1440"
 					>
-						<source src={video.src} type="video/mp4">
-					</video>
-					<figcaption>
-						{video.caption} <a href={video.href}>Workshop page</a>
-					</figcaption>
-				</figure>
-			))}
+					<h3>Fork crown <Icon size={18} /></h3>
+					<p>Watch the sketch, pockets and split collars take shape.</p></a
+				>
+				<a href="/showcase/selene/">
+					<img
+						alt="Original SELENE rover in SolidCraft"
+						height="1080"
+						loading="lazy"
+						src="/media/rover-poster.jpg"
+						width="1920"
+					>
+					<h3>SELENE rover <Icon size={18} /></h3>
+					<p>
+						The original rover by 0xlillith. Replay its 3,323 modeling steps.
+					</p>
+				</a>
+				<a href={coiloverUrl}>
+					<div
+						aria-label="Spring and damper"
+						class="coil-thumb"
+						role="img"
+					></div>
+					<h3>Coilover <Icon name="external" size={18} /></h3>
+					<p>Change the spring height with a single travel parameter.</p>
+				</a>
+				<a href="/showcase/pi-enclosure/">
+					<img
+						alt="A parametric Raspberry Pi 4 enclosure"
+						height="1080"
+						loading="lazy"
+						src="/media/enclosure-poster.jpg"
+						width="1920"
+					>
+					<h3>Raspberry Pi enclosure <Icon size={18} /></h3>
+					<p>
+						Follow a build from the first sketch to a change in case height.
+					</p>
+				</a>
+			</div>
+			<p class="attribution-note">
+				Community model ·{" "}
+				<a
+					href={`${site.workshop}model/madhav-sonkusare/saturn-v-f-1-engine-exterior-cad-assembly`}
+					>Saturn V F-1 engine by Madhav Sonkusare</a
+				>
+				{" "}(CC BY 4.0)
+			</p>
 		</div>
-	</section>
-	<section class="container" style="padding-bottom:80px">
-		<h2>Enclosure demo</h2>
-		<p class="lead" style="margin-top:16px">
-			A Raspberry Pi 4 enclosure modeled from an empty design, with a height
-			change from 24 to 32 mm at the end.
-		</p>
-		<a class="text-link" href="/showcase/pi-enclosure/" style="margin-top:16px">
-			Enclosure demo<Icon size={18} />
-		</a>
-		<p class="small muted" style="margin-top:32px">
-			These are modeling examples. They are not presented as manufactured or
-			independently validated designs.
-		</p>
 	</section>
 	<ClosingCTA />
 </BaseLayout>

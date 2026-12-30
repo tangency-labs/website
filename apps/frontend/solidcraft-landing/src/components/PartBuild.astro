@@ -1,0 +1,34 @@
+---
+import { openModel, workshop } from "../data/launch";
+import BuildPlayer from "./BuildPlayer.astro";
+import Icon from "./Icon.astro";
+import Prompt from "./Prompt.astro";
+---
+
+<section class="travel-demo section" id="fork">
+	<div class="container travel-grid">
+		<div>
+			<p class="kicker">Agentic CAD</p>
+			<h2>Describe a part. Watch an AI agent build it.</h2>
+			<Prompt />
+			<p class="lead">
+				Open the finished model and edit any sketch or feature yourself.
+			</p>
+			<div class="model-actions">
+				<a class="text-link" href={openModel("fork")}
+					>Open in browser <Icon name="external" size={16} /></a
+				>
+				<a class="text-link" download href="/studio/fork.sc"
+					><Icon name="download" size={18} />Download .sc</a
+				>
+				<a class="text-link" href={workshop.fork}
+					>Workshop <Icon name="external" size={16} /></a
+				>
+			</div>
+			<a class="text-link agent-link" href="/agentic-cad/">
+				Explore agentic CAD <Icon size={17} />
+			</a>
+		</div>
+		<BuildPlayer />
+	</div>
+</section>
